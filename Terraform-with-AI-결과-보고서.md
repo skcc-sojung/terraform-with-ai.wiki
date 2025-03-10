@@ -277,7 +277,15 @@ osj-terraform-with-{aq | cp}-igw
 <br/>
 
 ### d. NAT Gateway 생성
+* 이름: osj-terraform-with-{aq | cp}-nat
+
+<br/>
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/d2e9d326-2757-45ec-af21-30a7ba0ccd9f)
+
+<br/>
+
 📌 **AI**
 #### AI > Try 1
 👏 **생성 성공**
