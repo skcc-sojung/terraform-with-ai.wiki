@@ -134,6 +134,7 @@ Tenancy: Default
 ## 3-4. 백업/모니터링 및 보안 구성
 
 <br/>
+
 ***
 
 # 4. Copilot(GPT-4o) vs Amazon Q Dev. 비교 분석
@@ -167,6 +168,7 @@ Tenancy: Default
 * S3 객체 잠금 활성화 상태 생성
     * deafult 값 수정
 * public IP 활성화 → ENI 붙게
+
 |    | Console | Copilot(GPT-4o) | Amazon Q Dev.
 |:----------|:----------:|----------:|----------:|
 | 생산성 |   |   |  
@@ -181,6 +183,7 @@ Tenancy: Default
 * EC2 인스턴스 타입 변경
     * EC2 생성부터 테라폼 사용 case
     * EC2 생성 console 사용 case
+
 |    | Console | Copilot(GPT-4o) | Amazon Q Dev.
 |:----------|:----------:|----------:|----------:|
 | 생산성 |   |   |  
