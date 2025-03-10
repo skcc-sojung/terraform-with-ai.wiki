@@ -1,0 +1,230 @@
+### 목차
+[1. 과제 개요](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#1-%EA%B3%BC%EC%A0%9C-%EA%B0%9C%EC%9A%94)
+
+[2. 시나리오 설명](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#2-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EC%84%A4%EB%AA%85)
+
+[3. 테스트 수행](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#3-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%88%98%ED%96%89)
+
+[4. Copilot(GPT-4o) vs Amazon Q 비교 분석](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#4-copilotgpt-4o-vs-amazon-q-dev-%EB%B9%84%EA%B5%90-%EB%B6%84%EC%84%9D)
+
+[5. 결론 및 제언](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#5-%EA%B2%B0%EB%A1%A0-%EB%B0%8F-%EC%A0%9C%EC%96%B8)
+
+<br/>
+
+# 1. 과제 개요
+- 과제명: DI 본부 BoB
+- 영역: Infra Provisioning with AI
+
+
+현대 클라우드 인프라 구축 환경에서 Terraform은 Infrastructure as Code(IaC)의 핵심 도구로서, 복잡한 클라우드 자원을 코드로 정의하고 자동화하여 일관성 있는 인프라 배포와 관리를 가능케 합니다. "AI 혁신"이라는 전사적 키워드 속에서, 생성형 AI 도구들을 Terraform 스크립트 작성에 적극 활용한다면 Cloud 부문의 O.I(Operation Improvement)를 기대할 수 있습니다. 
+
+그러나 현재 Cloud 부문 내 AI 도구 활용에 대한 거버넌스가 미비한 상태입니다. 이에 DI 본부에서는 AI BoB(Best Of Breed) 과제를 수행하고 있으며, 이 과제는 다양한 AI 도구들의 성능과 적합성을 평가하여 조직에 최적화된 솔루션을 선별하는 것을 목표로 합니다.
+
+저는 2025년 OJT 프로그램의 일환으로 Cloud Architect팀의 AI/Data 파트에서 2주 동안 해당 과제 중 일부 영역에 참여하게 되었습니다. AWS Hands-On 시나리오를 활용하여 테스트를 진행하였으며, Terraform 스크립트 작성 지원 능력을 중심으로 Copilot(GPT-4o)과 Amazon Q Developer 두 가지 AI 도구를 생산성, 정확성, 편의성 측면에서 비교 분석하였습니다.
+
+이 보고서는 해당 테스트 결과와 분석을 통해 가장 적합한 Terraform Script 관련 AI 도구 선정에 도움이 되고자 합니다.
+
+<br/>
+
+## 1-1. 테스트 환경
+* Tool : Copilot (GPT-4o), Amazon Q Developer
+* IDE: VSCode
+* CSP: AWS
+* Github Repo: https://github.com/skcc-sojung/terraform-with-ai
+
+<br/>
+
+## 1-2. 평가 기준
+* 생산성(Productivity)
+    * 시간 효율성(Time Efficiency) : 동일한 인프라 리소스를 생성할 때 얼만큼의 시간이 걸리는가?
+    * 변경 및 확장 용이성(Scalability): 기존 인프라를 수정 및 확장할 때 얼마나 쉽게 적용할 수 있는가?
+* 정확성(Accuracy & Consistency)
+    * 에러 발생률(Error Rate): 배포 과정에서 발생하는 실수나 오류가 어느 정도 있는가?
+    * 실행 결과 재현성(Reproducibility): 동일한 프롬프트를 입력했을 때 항상 같은 결과가 나오는가?
+* 편의성(Usability)
+    * 학습 곡선: 사용자(개발자, 운영자)가 얼마나 빨리 적응할 수 있는가?
+    * IDE 통합성: IDE 환경(VSCode)에서 사용하기 편리한가?  
+    * 프롬프트 작성: 프롬프트를 어느 정도 수준으로 작성해야 최적화된 스크립트를 얻을 수 있는가?
+<br/>
+
+***
+
+## 2. 시나리오 설명
+![image](https://github.com/user-attachments/assets/335b5ca6-a85a-4b0d-a990-ab2d116bdbed)
+
+본 과제의 시나리오는 2025 OJT 일환으로 수행되었던 AWS 기초 교육 중 "3 Tier Web Service 구현 Hands-On" 을 활용하였습니다. AWS Native 서비스를 활용하여 고가용성 및 내결함성을 보장하는 Web 서비스 설계 및 구축을 목표로 하며 네트워크 설계, 웹 서버 구성, 데이터베이스 구성, 백업/모니터링 및 보안 구성을 다룹니다. 아키텍처 구축 순서는 아래와 같습니다.
+
+**순서**
+
+1. 네트워크 설계
+    1. VPC 생성
+    2. Subnet 생성
+    3. IGW 생성
+    4. NAT Gateway 생성
+    5. Routing Table 생성
+    6. Routing Table에 Subnet 연결
+    7. Routing Table의 라우팅 작업
+2. 웹 서버 구성
+    1. 웹 서버 생성
+    2. Target Group 생성
+    3. Load Balancer 생성
+3. 데이터베이스 구성
+    1. 서브넷 그룹 생성
+    2. RDS 생성
+    3. 웹 서버와 데이터베이스 연결
+    4. 통신 테스트
+4. 백업/모니터링 및 보안 구성
+    1. 백업 구성
+    2. CloudTrail 구성
+    3. 네트워크 모니터링 구성
+    4. WAF 구성
+
+<br/>
+
+***
+
+# 3. 테스트 수행
+테스트 진행 방식은 다음과 같습니다.
+
+* 총 4파트(네트워크 설계, 웹 서버 구성, 데이터베이스 구성, 백업/모니터링 및 보안 구성)로 나누어 한 파트씩 진행
+* AWS Console에서 구축 작업 수행 (해당 내용은 간략하게 언급)
+* Copilot(GPT-4o)과 Amazon Q Dev.에서 같은 프롬프트 입력 후 생성된 각각의 테라폼 스크립트로 구축 작업 수행
+* 위 과정에서 발생한 시행착오 설명 및 해당 구축 업무에 더 적합했던 AI 견해 언급
+
+<br/>
+
+## 3-1. :hammer_and_pick: 네트워크 설계
+
+![image (1)](https://github.com/user-attachments/assets/84ecd7f4-b04d-4607-92ed-deb436b1ce7c)
+
+1. VPC 생성
+
+* 생성할 리소스: VPC만
+* IPv4 CIDR 블록: IPv4 CIDR 수동 입력
+* IPv4 CIDR: 100.0.0.0/16
+* IPv6 CIDR 블록: IPv6 CIDR 블록 없음
+* 테넌시: 기본값
+
+:pushpin: Console 생성 결과
+
+![image (2)](https://github.com/user-attachments/assets/9b0282ef-b466-414e-a6a2-0d9c42bd65ab)
+
+:pushpin: AI 생성
+
+* 프롬프트
+
+```
+
+Tell me how to make AWS VPC with terraform and write the script.
+
+```
+
+![image (3)](https://github.com/user-attachments/assets/605dc222-e437-40a4-b234-8676625155cf)
+
+* Amazon Q: 모듈로 나눠서 알려줌 / 명령어 입력 순서도 자세함 
+* Copilot: main.tf 하나로 통일해서 알려줌 / 다른 리소스(서브넷, IGW, 라우팅 테이블 등)까지 한 번에 생성해버림
+
+
+* 위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 정보 추가해서 프롬프트 다시 작성
+```
+Create an AWS VPC with the following specifications:
+Resource to create: VPC only 
+IPv4 CIDR block: Manually specify 
+IPv4 CIDR: 100.0.0.0/16 
+IPv6 CIDR block: None 
+Tenancy: Default
+```
+
+* 스크립트에서 데이터 주지 않은 tag name 과 region=ap-northeast-2 만 둘 다 변경 / 나머지는 코드 그대로
+* 생성 성공
+![image (4)](https://github.com/user-attachments/assets/fca8221c-16bd-46b0-a880-d98a23245ce3)
+
+## 3-2. :computer: 웹 서버 구성
+
+## 3-3. :floppy_disk: 데이터베이스 구성
+
+## 3-4. :chart_with_upwards_trend: 백업/모니터링 및 보안 구성
+
+<br/>
+***
+
+# 4. Copilot(GPT-4o) vs Amazon Q Dev. 비교 분석
+
+## 4-1. 개요
+
+위에서 AI에게 요청한 테라폼 스크립트를 크게 4개의 카테고리에 대한 요청으로 분류하여 평가합니다.
+
+* 독립적인 자원 생성에 대한 스크립트 요청
+* 독립적인 자원의 특화된 기능을 활성화하는 스크립트 요청
+* 이미 생성된 자원을 수정하는 스크립트 요청
+* 여러 개의 묶음 자원을 생성하는 스크립트 요청
+
+각 카테고리마다 생산성, 편의성, 정확성 측면에서 Console, Copilot(GPT-4o), Amazon Q Dev.를 표 형태로 비교 분석합니다.
+
+
+:white_check_mark: 독립적인 자원 생성에 대한 스크립트 요청
+
+|    | Console | Copilot(GPT-4o) | Amazon Q Dev.
+|:----------|:----------:|----------:|----------:|
+| 생산성 |   |   |  
+| 편의성 |   |   |  
+| 정확성 |   |   |  
+
+<br/>
+
+:white_check_mark: 독립적인 자원의 특화된 기능을 활성화하는 스크립트 요청
+
+* Security Group 다수의 Rule 함께 배포
+    * port 443(https), 22(ssh) → 특정 ip open
+* S3 객체 잠금 활성화 상태 생성
+    * deafult 값 수정
+* public IP 활성화 → ENI 붙게
+|    | Console | Copilot(GPT-4o) | Amazon Q Dev.
+|:----------|:----------:|----------:|----------:|
+| 생산성 |   |   |  
+| 편의성 |   |   |  
+| 정확성 |   |   |  
+
+<br/>
+
+:white_check_mark: 이미 생성된 자원을 수정하는 스크립트 요청
+
+* 테라폼: console 아닌 코드만 봐도 우리 자원 상태 확인
+* EC2 인스턴스 타입 변경
+    * EC2 생성부터 테라폼 사용 case
+    * EC2 생성 console 사용 case
+|    | Console | Copilot(GPT-4o) | Amazon Q Dev.
+|:----------|:----------:|----------:|----------:|
+| 생산성 |   |   |  
+| 편의성 |   |   |  
+| 정확성 |   |   |  
+
+<br/>
+
+:white_check_mark: 여러 개의 묶음 자원을 생성하는 스크립트 요청
+
+* 묶음 자원에 대한 코드 생성
+    * 2-Tier (LB + EC2)
+    * 3-Tier (LB + EC2 + RDS)
+* 네트워크 자원, Security Group, NAT Gateway, IGW → 이미 생성된 리소스 
+* 아키텍처 이미지 인풋 - Copilot
+
+|    | Console | Copilot(GPT-4o) | Amazon Q Dev.
+|:----------|:----------:|----------:|----------:|
+| 생산성 |   |   |  
+| 편의성 |   |   |  
+| 정확성 |   |   |  
+
+<br/>
+
+***
+
+# 5. 결론 및 제언
+
+* 도입 시 기대효과
+* 향후 연구 및 추가 검토 필요 사항
+    * CSP: Azure에 대한 테스트 필요
+    * 다른 AI 툴
+    * 다른 IDE
+    * 시나리오에서 다루지 않은 리소스에 대한 테스트
+
