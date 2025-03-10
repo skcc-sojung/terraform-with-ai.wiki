@@ -266,9 +266,15 @@ osj-terraform-with-{aq | cp}-igw
 (Note: either "aq" or "cp" will be selected as the environment identifier.)
 ```
 
+* AmzaonQ: configuration에 대한 상세 설명 제공 / 이미 존재하는 VPC 생성 코드 생략
+* Copilot(GPT-4o): 스크립트만 제공하고 스크립트에 대한 상세 설명 생략 / VPC, Subnet에 대한 전체 코드 제공
 
+<br/>
 
 👏 **생성 성공**
+![image](https://github.com/user-attachments/assets/72d7f93c-e222-45a7-994b-6d12e19f5f7d)
+
+<br/>
 
 ### d. NAT Gateway 생성
 📌 **Console**
