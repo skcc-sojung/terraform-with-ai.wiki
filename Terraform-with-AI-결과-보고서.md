@@ -180,12 +180,94 @@ Tenancy: Default
 
 📌 **AI**
 #### AI > Try 1
+* 프롬프트
+```
+Write a Terraform script that creates AWS Subnets with the following configuration:
+
+VPC ID: osj-terraform-with-{aq|cp}-vpc
+
+Subnets:
+Subnet 1
+Name: osj-terraform-with-{aq|cp}-pub-a
+Availability Zone: ap-northeast-2a
+IPv4 CIDR Block: 100.0.0.0/24
+
+/* ... */
+
+Subnet 6
+Name: osj-terraform-with-{aq|cp}-prv-db-c
+Availability Zone: ap-northeast-2c
+IPv4 CIDR Block: 100.0.50.0/24
+```
+
+* Amazon Q
+  - 기존에 있던 스크립트 파일들을 분석하여 VPC가 이미 정의되어 있음을 파악하고 서브넷들이 해당 VPC를 참조하도록 스스로 판단하여 스크립트 생성
+  - Name에 'pub'가 들어가면 자동으로 `map_public_ip_on_launch` 값 `true`로 설정 -> 기존 요청에 없었는데 자동 생성하여 오류 유발 가능
+  - Reference Name을 더 구체적으로 생성해줌 (public_subnet_2a, private_app_subnet_2c ..)
+  - 
+* Copilot (GPT-4o)
+  - VPC 생성부터 다시 스크립트 작성
+  - 리소스 정보 준 대로만 정직하게 스크립트 생성 (`map_public_ip_on_launch=true` x)
+  - Reference Name이 단순함 (subnet1, subnet2, ...)
+
+<br/>
+
+#### AI > Try 2
+반복되는 코드를 줄이고 싶어 모듈화된 스크립트를 얻고자 시도해봄
+질의 처음 문장 `Write a Terraform script` -> `Write Terraform scripts` 로 변경 후 재시도
+
+* 프롬프트
+```
+Write Terraform scripts that creates AWS Subnets with the following configuration:
+/* ... */
+
+```
+
+* Amazon Q
+  - `variables.tf`, `main.tf`, `outputs.tf` 로 분리해서 생성해줌
+![image](https://github.com/user-attachments/assets/1fdfefc9-0f46-4253-86f4-f69eebc07a5b)
+
+* Copilot (GPT-4o)
+  - 기존과 동일한 스크립트
+  - 프롬프트 더 구체적으로 작성한 후 재시도
+```
+Can you create a Terraform configuration using a modular approach with seperate files?
+```
+![image](https://github.com/user-attachments/assets/096bd582-2cc3-4b7c-ba08-987e70ca7a80)
+
+![image](https://github.com/user-attachments/assets/dd27ca9c-2806-4982-95f5-b6f089d5e34e)
+
+
+<br/>
+
 👏 **생성 성공**
+- 최종 스크립트 확인: 
+
+![image](https://github.com/user-attachments/assets/a9de506f-47a6-4753-b194-54e3cc47fb35)
+
+<br/>
 
 ### c. IGW 생성
+* 이름 태그: osj-terraform-with-{aq | cp}-igw
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/a81da1a4-10dd-4282-9ddb-a72f6142d887)
+
+
+<br/>
+
 📌 **AI**
 #### AI > Try 1
+* 프롬프트
+```
+Generate a Terraform script to create an AWS Internet Gateway (IGW).
+The Internet Gateway must include a Name tag in the format:
+osj-terraform-with-{aq | cp}-igw
+(Note: either "aq" or "cp" will be selected as the environment identifier.)
+```
+
+
+
 👏 **생성 성공**
 
 ### d. NAT Gateway 생성
