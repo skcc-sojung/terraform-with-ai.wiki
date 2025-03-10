@@ -50,7 +50,7 @@
     4. NAT Gateway 생성
     5. Routing Table 생성
     6. Routing Table에 Subnet 연결
-    7. Routing Table의 라우팅 작업
+    7. Routing Table에 라우팅 작업
 2. 웹 서버 구성
     1. 웹 서버 생성
     2. Target Group 생성
@@ -142,11 +142,44 @@ Tenancy: Default
 
 <br/>
 
-### b. VPC 생성
+### b. Subnet 생성
+📌 **Console**
+📌 **AI**
+#### AI > Try 1
+👏 **생성 성공**
+
+### c. IGW 생성
+📌 **Console**
+📌 **AI**
+#### AI > Try 1
+👏 **생성 성공**
+
+### d. NAT Gateway 생성
+📌 **Console**
+📌 **AI**
+#### AI > Try 1
+👏 **생성 성공**
+
+### e. Routing Table 생성
+📌 **Console**
+📌 **AI**
+#### AI > Try 1
+👏 **생성 성공**
+
+### f. Routing Table에 Subnet 연결
+📌 **Console**
+📌 **AI**
+#### AI > Try 1
+👏 **연결 성공**
+
+### g. Routing Table에 라우팅 작업
+📌 **Console**
+📌 **AI**
+#### AI > Try 1
+👏 **작업 성공**
+
 
 ## 3-2. 웹 서버 구성
-
-
 
 ## 3-3. 데이터베이스 구성
 
