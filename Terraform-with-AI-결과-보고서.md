@@ -45,27 +45,27 @@
 **순서**
 
 1. 네트워크 설계
-    1. VPC 생성
-    2. Subnet 생성
-    3. IGW 생성
-    4. NAT Gateway 생성
-    5. Routing Table 생성
-    6. Routing Table에 Subnet 연결
-    7. Routing Table의 라우팅 작업
+    a. VPC 생성
+    b. Subnet 생성
+    c. IGW 생성
+    d. NAT Gateway 생성
+    e. Routing Table 생성
+    f. Routing Table에 Subnet 연결
+    g. Routing Table의 라우팅 작업
 2. 웹 서버 구성
-    1. 웹 서버 생성
-    2. Target Group 생성
-    3. Load Balancer 생성
+    a. 웹 서버 생성
+    b. Target Group 생성
+    c. Load Balancer 생성
 3. 데이터베이스 구성
-    1. 서브넷 그룹 생성
-    2. RDS 생성
-    3. 웹 서버와 데이터베이스 연결
-    4. 통신 테스트
+    a. 서브넷 그룹 생성
+    b. RDS 생성
+    c. 웹 서버와 데이터베이스 연결
+    d. 통신 테스트
 4. 백업/모니터링 및 보안 구성
-    1. 백업 구성
-    2. CloudTrail 구성
-    3. 네트워크 모니터링 구성
-    4. WAF 구성
+    a. 백업 구성
+    b. CloudTrail 구성
+    c. 네트워크 모니터링 구성
+    d. WAF 구성
 
 <br/>
 
@@ -85,7 +85,7 @@
 
 ![image (1)](https://github.com/user-attachments/assets/84ecd7f4-b04d-4607-92ed-deb436b1ce7c)
 
-1. VPC 생성
+### a. VPC 생성
 
 * 생성할 리소스: VPC만
 * IPv4 CIDR 블록: IPv4 CIDR 수동 입력
@@ -95,16 +95,16 @@
 
 <br/>
 
-### 3-1-a. Console
+📌 **Console**
 
 ![image (2)](https://github.com/user-attachments/assets/9b0282ef-b466-414e-a6a2-0d9c42bd65ab)
 
 
 <br/>
 
-### 3-1-b. AI
+📌 **AI**
 
-#### > Try 1
+#### AI > Try 1
 
 * 프롬프트
 
@@ -120,7 +120,7 @@ Tell me how to make AWS VPC with terraform and write the script.
 
 <br/>
 
-#### > Try 2
+#### AI > Try 2
 위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 정보 추가해서 프롬프트 다시 작성
 
 ```
