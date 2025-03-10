@@ -143,7 +143,41 @@ Tenancy: Default
 <br/>
 
 ### b. Subnet 생성
+
+* VPC ID: osj-terraform-with-{aq|cp}-vpc
+
+* Subnet 1
+  - 서브넷 이름: osj-terraform-with-{aq|cp}-pub-a
+  - 가용 영역: ap-northeast-2a
+  - IPv4 CIDR 블록: 100.0.0.0/24
+* Subnet 2
+  - 서브넷 이름: osj-terraform-with-{aq|cp}-pub-c
+  - 가용 영역: ap-northeast-2c
+  - IPv4 CIDR 블록: 100.0.10.0/24
+* Subnet 3
+  - 서브넷 이름: osj-terraform-with-{aq|cp}-prv-ap-a
+  - 가용 영역: ap-northeast-2a
+  - IPv4 CIDR 블록: 100.0.20.0/24
+* Subnet 4
+  - 서브넷 이름: osj-terraform-with-{aq|cp}-prv-ap-c
+  - 가용 영역: ap-northeast-2c
+  - IPv4 CIDR 블록: 100.0.30.0/24
+* Subnet 5
+  - 서브넷 이름: osj-terraform-with-{aq|cp}-prv-db-a
+  - 가용 영역: ap-northeast-2a
+  - IPv4 CIDR 블록: 100.0.40.0/24
+* Subnet 6
+  - 서브넷 이름: osj-terraform-with-{aq|cp}-prv-db-c
+  - 가용 영역: ap-northeast-2c
+  - IPv4 CIDR 블록: 100.0.50.0/24
+
+<br/>
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/804230f2-141d-440c-97b5-3522851bee95)
+
+<br/>
+
 📌 **AI**
 #### AI > Try 1
 👏 **생성 성공**
