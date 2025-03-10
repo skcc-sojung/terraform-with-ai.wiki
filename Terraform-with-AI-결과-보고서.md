@@ -95,14 +95,16 @@
 
 <br/>
 
-### Console 생성 결과
+### 3-1-a. Console
 
 ![image (2)](https://github.com/user-attachments/assets/9b0282ef-b466-414e-a6a2-0d9c42bd65ab)
 
 
-### AI 생성
+<br/>
 
-#### Try 1
+### 3-1-b. AI
+
+#### > Try 1
 
 * 프롬프트
 
@@ -118,7 +120,7 @@ Tell me how to make AWS VPC with terraform and write the script.
 
 <br/>
 
-### Try 2
+#### > Try 2
 위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 정보 추가해서 프롬프트 다시 작성
 
 ```
