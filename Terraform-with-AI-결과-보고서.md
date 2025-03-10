@@ -121,7 +121,7 @@ Tell me how to make AWS VPC with terraform and write the script.
 <br/>
 
 #### AI > Try 2
-위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 정보 추가해서 프롬프트 다시 작성
+위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 프롬프트에 커스텀 정보 추가해서 재질의
 
 ```
 Create an AWS VPC with the following specifications:
@@ -132,9 +132,13 @@ IPv6 CIDR block: None
 Tenancy: Default
 ```
 
-* 스크립트에서 데이터 주지 않은 tag name 과 region=ap-northeast-2 만 둘 다 변경 / 나머지는 코드 그대로
+* 프롬프트 입력값으로 주지 않은 `tag name` 과 `region=ap-northeast-2` 만 스크립트 수동 변경 
 
-* 생성 성공
+<br/>
+
+👏 **생성 성공**
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-vpc
+
 ![image (4)](https://github.com/user-attachments/assets/fca8221c-16bd-46b0-a880-d98a23245ce3)
 
 <br/>
