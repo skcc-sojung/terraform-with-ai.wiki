@@ -1,15 +1,3 @@
-### 목차
-[1. 과제 개요](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#1-%EA%B3%BC%EC%A0%9C-%EA%B0%9C%EC%9A%94)
-
-[2. 시나리오 설명](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#2-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EC%84%A4%EB%AA%85)
-
-[3. 테스트 수행](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#3-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%88%98%ED%96%89)
-
-[4. Copilot(GPT-4o) vs Amazon Q 비교 분석](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#4-copilotgpt-4o-vs-amazon-q-dev-%EB%B9%84%EA%B5%90-%EB%B6%84%EC%84%9D)
-
-[5. 결론 및 제언](https://github.com/skcc-sojung/terraform-with-ai/wiki/_new#5-%EA%B2%B0%EB%A1%A0-%EB%B0%8F-%EC%A0%9C%EC%96%B8)
-
-<br/>
 
 # 1. 과제 개요
 - 과제명: DI 본부 BoB
@@ -93,7 +81,7 @@
 
 <br/>
 
-## 3-1. :hammer_and_pick: 네트워크 설계
+## 3-1. 네트워크 설계
 
 ![image (1)](https://github.com/user-attachments/assets/84ecd7f4-b04d-4607-92ed-deb436b1ce7c)
 
@@ -139,11 +127,11 @@ Tenancy: Default
 * 생성 성공
 ![image (4)](https://github.com/user-attachments/assets/fca8221c-16bd-46b0-a880-d98a23245ce3)
 
-## 3-2. :computer: 웹 서버 구성
+## 3-2. 웹 서버 구성
 
-## 3-3. :floppy_disk: 데이터베이스 구성
+## 3-3. 데이터베이스 구성
 
-## 3-4. :chart_with_upwards_trend: 백업/모니터링 및 보안 구성
+## 3-4. 백업/모니터링 및 보안 구성
 
 <br/>
 ***
