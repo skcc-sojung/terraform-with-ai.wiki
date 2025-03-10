@@ -93,27 +93,34 @@
 * IPv6 CIDR 블록: IPv6 CIDR 블록 없음
 * 테넌시: 기본값
 
-:pushpin: Console 생성 결과
+<br/>
+
+### Console 생성 결과
 
 ![image (2)](https://github.com/user-attachments/assets/9b0282ef-b466-414e-a6a2-0d9c42bd65ab)
 
-:pushpin: AI 생성
+
+### AI 생성
+
+#### Try 1
 
 * 프롬프트
 
 ```
-
 Tell me how to make AWS VPC with terraform and write the script.
-
 ```
+<br/>
 
 ![image (3)](https://github.com/user-attachments/assets/605dc222-e437-40a4-b234-8676625155cf)
 
 * Amazon Q: 모듈로 나눠서 알려줌 / 명령어 입력 순서도 자세함 
 * Copilot: main.tf 하나로 통일해서 알려줌 / 다른 리소스(서브넷, IGW, 라우팅 테이블 등)까지 한 번에 생성해버림
 
+<br/>
 
-* 위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 정보 추가해서 프롬프트 다시 작성
+### Try 2
+위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 정보 추가해서 프롬프트 다시 작성
+
 ```
 Create an AWS VPC with the following specifications:
 Resource to create: VPC only 
@@ -124,8 +131,11 @@ Tenancy: Default
 ```
 
 * 스크립트에서 데이터 주지 않은 tag name 과 region=ap-northeast-2 만 둘 다 변경 / 나머지는 코드 그대로
+
 * 생성 성공
 ![image (4)](https://github.com/user-attachments/assets/fca8221c-16bd-46b0-a880-d98a23245ce3)
+
+<br/>
 
 ## 3-2. 웹 서버 구성
 
