@@ -43,29 +43,28 @@
 본 과제의 시나리오는 2025 OJT 일환으로 수행되었던 AWS 기초 교육 중 "3 Tier Web Service 구현 Hands-On" 을 활용하였습니다. AWS Native 서비스를 활용하여 고가용성 및 내결함성을 보장하는 Web 서비스 설계 및 구축을 목표로 하며 네트워크 설계, 웹 서버 구성, 데이터베이스 구성, 백업/모니터링 및 보안 구성을 다룹니다. 아키텍처 구축 순서는 아래와 같습니다.
 
 **순서**
-
 1. 네트워크 설계
-    a. VPC 생성
-    b. Subnet 생성
-    c. IGW 생성
-    d. NAT Gateway 생성
-    e. Routing Table 생성
-    f. Routing Table에 Subnet 연결
-    g. Routing Table의 라우팅 작업
+    1. VPC 생성
+    2. Subnet 생성
+    3. IGW 생성
+    4. NAT Gateway 생성
+    5. Routing Table 생성
+    6. Routing Table에 Subnet 연결
+    7. Routing Table의 라우팅 작업
 2. 웹 서버 구성
-    a. 웹 서버 생성
-    b. Target Group 생성
-    c. Load Balancer 생성
+    1. 웹 서버 생성
+    2. Target Group 생성
+    3. Load Balancer 생성
 3. 데이터베이스 구성
-    a. 서브넷 그룹 생성
-    b. RDS 생성
-    c. 웹 서버와 데이터베이스 연결
-    d. 통신 테스트
+    1. 서브넷 그룹 생성
+    2. RDS 생성
+    3. 웹 서버와 데이터베이스 연결
+    4. 통신 테스트
 4. 백업/모니터링 및 보안 구성
-    a. 백업 구성
-    b. CloudTrail 구성
-    c. 네트워크 모니터링 구성
-    d. WAF 구성
+    1. 백업 구성
+    2. CloudTrail 구성
+    3. 네트워크 모니터링 구성
+    4. WAF 구성
 
 <br/>
 
@@ -143,7 +142,11 @@ Tenancy: Default
 
 <br/>
 
+### b. VPC 생성
+
 ## 3-2. 웹 서버 구성
+
+
 
 ## 3-3. 데이터베이스 구성
 
