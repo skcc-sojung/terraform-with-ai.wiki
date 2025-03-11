@@ -363,10 +363,65 @@ I want to avoid allocating a new Elastic IP in Terraform. Instead, I want to ret
 <br/>
 
 ### e. Routing Table 생성
+* 퍼블릭 구간 Routing Table
+  - 이름: osj-terraform-with-{aq | cp}-pub-rt
+  - VPC: osj-terraform-with-{aq | cp}-vpc
+
+* 프라이빗 구간 (application) Routing Table
+  - 이름: osj-terraform-with-{aq | cp}-pri-ap-rt
+  - VPC: osj-terraform-with-{aq | cp}-vpc
+
+* 프라이빗 구간 (DB) Routing Table
+  - 이름: osj-terraform-with-{aq | cp}-pri-db-rt
+  - VPC: osj-terraform-with-{aq | cp}-vpc
+
+<br/>
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/98c64f0f-32e6-4648-a0c5-e6aa126cf7ff)
+
+<br/>
+
 📌 **AI**
 #### ▶ Try 1
+
+* 프롬프트
+```
+Write a Terraform script to create the following AWS Route Tables:
+
+1. Public Route Table
+  - Name tag: osj-terraform-with-{aq | cp}-pub-rt
+  - VPC: osj-terraform-with-{aq | cp}-vpc
+
+2. Private Route Table for Application Subnet
+  - Name tag: osj-terraform-with-{aq | cp}-prv-ap-rt
+  - VPC: osj-terraform-with-{aq | cp}-vpc
+
+3. Private Route Table for Database Subnet
+  - Name tag: osj-terraform-with-{aq | cp}-prv-db-rt
+  - VPC: osj-terraform-with-{aq | cp}-vpc
+
+Please include the resource definitions for all three route tables, and use the Name tag to label each route table accordingly.
+```
+
+<br/>
+
+* AmazonQ
+  - Route table 생성만이 아닌 Subnet 연결과 라우팅 작업까지 선제적으로 처리함
+  - 요청한 이름과 다르게 생성 (ex. `prv` -> `private`)
+
+* Copilot(GPT-4o)
+  - 요청한 Route table만 생성
+
+<br/>
+
 👏 **생성 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-rt
+
+![image](https://github.com/user-attachments/assets/f9ae39f1-5d59-4347-aab0-e636e0b7a255)
+
+<br/>
 
 ### f. Routing Table에 Subnet 연결
 📌 **Console**
