@@ -179,7 +179,7 @@ Tenancy: Default
 <br/>
 
 📌 **AI**
-#### AI > Try 1
+#### → Try 1
 * 프롬프트
 ```
 Write a Terraform script that creates AWS Subnets with the following configuration:
@@ -212,7 +212,7 @@ IPv4 CIDR Block: 100.0.50.0/24
 
 <br/>
 
-#### AI > Try 2
+#### → Try 2
 반복되는 코드를 줄이고 싶어 모듈화된 스크립트를 얻고자 시도해봄
 질의 처음 문장 `Write a Terraform script` -> `Write Terraform scripts` 로 변경 후 재시도
 
