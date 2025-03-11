@@ -424,10 +424,62 @@ Please include the resource definitions for all three route tables, and use the 
 <br/>
 
 ### f. Routing Table에 Subnet 연결
+
+* osj-terraform-with-{aq | cp}-pub-rt 서브넷 연결
+  - osj-terraform-with-{aq | cp}-pub-a
+  - osj-terraform-with-{aq | cp}-pub-c
+* osj-terraform-with-{aq | cp}-prv-ap-rt 서브넷 연결
+  - osj-terraform-with-{aq | cp}-prv-ap-a
+  - osj-terraform-with-{aq | cp}-prv-ap-c
+* osj-terraform-with-{aq | cp}-prv-db-rt 서브넷 연결
+  - osj-terraform-with-{aq | cp}-prv-db-a
+  - osj-terraform-with-{aq | cp}-prv-db-c
+
+<br/>
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/98c64f0f-32e6-4648-a0c5-e6aa126cf7ff)
+
+<br/>
+
 📌 **AI**
 #### ▶ Try 1
+
+* 프롬프트
+```
+Write a Terraform script to associate subnets with their respective AWS Route Tables.
+ 
+* Associate the `osj-terraform-with-{aq | cp}-pub-rt` route table with the following subnets:
+   - osj-terraform-with-{aq | cp}-pub-a
+   - osj-terraform-with-{aq | cp}-pub-c
+
+* Associate the `osj-terraform-with-{aq | cp}-prv-ap-rt` route table with the following subnets:
+   - osj-terraform-with-{aq | cp}-prv-ap-a
+   - osj-terraform-with-{aq | cp}-prv-ap-c
+
+* Associate the `osj-terraform-with-{aq | cp}-prv-db-rt` route table with the following subnets:
+   - osj-terraform-with-{aq | cp}-prv-db-a
+   - osj-terraform-with-{aq | cp}-prv-db-c
+
+ Use the `aws_route_table_association` resource for each association. If possible, make the code reusable by referencing variables from `variables.tf.`
+```
+
+* AmazonQ
+  - 해당 스크립트의 구조와 자동적으로 하는 task에 대해 구체적으로 설명
+  - route table associations 하는 여러 approach 제공
+
+* Copilot(GPT-4o)
+  - route table associatioin 리소스 6개 독립적으로 생성
+
+<br/>
+
 👏 **연결 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/assoc-subnets-to-rt
+
+![image](https://github.com/user-attachments/assets/ae05b3d5-18bd-4f39-843c-1c91ed6b4bdc)
+
+<br/>
 
 ### g. Routing Table에 라우팅 작업
 📌 **Console**
