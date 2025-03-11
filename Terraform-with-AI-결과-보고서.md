@@ -179,7 +179,7 @@ Tenancy: Default
 <br/>
 
 📌 **AI**
-#### → Try 1
+#### ▶ Try 1
 * 프롬프트
 ```
 Write a Terraform script that creates AWS Subnets with the following configuration:
@@ -212,7 +212,7 @@ IPv4 CIDR Block: 100.0.50.0/24
 
 <br/>
 
-#### → Try 2
+#### ▶ Try 2
 반복되는 코드를 줄이고 싶어 모듈화된 스크립트를 얻고자 시도해봄
 질의 처음 문장 `Write a Terraform script` -> `Write Terraform scripts` 로 변경 후 재시도
 
@@ -257,7 +257,7 @@ Can you create a Terraform configuration using a modular approach with seperate 
 <br/>
 
 📌 **AI**
-#### AI > Try 1
+#### ▶ Try 1
 * 프롬프트
 ```
 Generate a Terraform script to create an AWS Internet Gateway (IGW).
@@ -287,25 +287,25 @@ osj-terraform-with-{aq | cp}-igw
 <br/>
 
 📌 **AI**
-#### AI > Try 1
+#### ▶ Try 1
 👏 **생성 성공**
 
 ### e. Routing Table 생성
 📌 **Console**
 📌 **AI**
-#### AI > Try 1
+#### ▶ Try 1
 👏 **생성 성공**
 
 ### f. Routing Table에 Subnet 연결
 📌 **Console**
 📌 **AI**
-#### AI > Try 1
+#### ▶ Try 1
 👏 **연결 성공**
 
 ### g. Routing Table에 라우팅 작업
 📌 **Console**
 📌 **AI**
-#### AI > Try 1
+#### ▶ Try 1
 👏 **작업 성공**
 
 
