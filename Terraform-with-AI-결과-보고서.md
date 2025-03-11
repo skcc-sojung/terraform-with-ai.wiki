@@ -224,15 +224,19 @@ Write Terraform scripts that creates AWS Subnets with the following configuratio
 ```
 
 * Amazon Q
-  - `variables.tf`, `main.tf`, `outputs.tf` 로 분리해서 생성해줌
+  - `variables.tf`, `main.tf`, `outputs.tf` 로 파일 분리해서 생성해줌
+
 ![image](https://github.com/user-attachments/assets/1fdfefc9-0f46-4253-86f4-f69eebc07a5b)
+
 
 * Copilot (GPT-4o)
   - 기존과 동일한 스크립트
   - 프롬프트 더 구체적으로 작성한 후 재시도
+
 ```
 Can you create a Terraform configuration using a modular approach with seperate files?
 ```
+
 ![image](https://github.com/user-attachments/assets/096bd582-2cc3-4b7c-ba08-987e70ca7a80)
 
 ![image](https://github.com/user-attachments/assets/dd27ca9c-2806-4982-95f5-b6f089d5e34e)
@@ -278,6 +282,9 @@ osj-terraform-with-{aq | cp}-igw
 
 ### d. NAT Gateway 생성
 * 이름: osj-terraform-with-{aq | cp}-nat
+* 서브넷: osj-terraform-with{aq | cp}-pub-a
+* 연결 유형: public
+* 탄력적 IP 할당 ID: "탄력적 IP 할당" 선택
 
 <br/>
 
@@ -288,6 +295,54 @@ osj-terraform-with-{aq | cp}-igw
 
 📌 **AI**
 #### ▶ Try 1
+* 프롬프트
+```
+Create a Terraform script to create an AWS NAT Gateway with the following specifications:
+
+Name: osj-terraform-with-{aq | cp}-nat
+Subnet: osj-terraform-with-{aq | cp}-pub-a
+Connection type: Public
+Elastic IP allocation ID: Select "Elastic IP allocation"
+```
+
+* AmazonQ
+  - 생성해준 코드에 일부 에러 존재(domain = "vpc"  # Required for NAT Gateway / subnet_id = aws_subnet.subnets["public_a"].id)
+  - NAT Gateway가 제대로 기능하기 위해 필요한 `route table` 리소스 선제시
+
+![image](https://github.com/user-attachments/assets/41a0b77b-7ed2-4f6d-a137-b673cd278316)
+
+![image](https://github.com/user-attachments/assets/6711ff3a-1a5d-43ba-b241-94d681462c83)
+
+* Copilot(GPT-4o)
+  - 생성해준 코드에 deprecated된 argument 존재(vpc is deprecated. Use domain instead.)
+  - 기존에 작성된 코드까지 전부 보여줌
+
+![image](https://github.com/user-attachments/assets/49f70fee-524f-441a-a09d-8d2df3192e3a)
+
+#### ▶ Try 2
+AWS Console에서 NAT 게이트웨이를 생성할 때, "탄력적 IP 할당" 주황 버튼을 클릭하면 기존 계정 조직에 존재하던 탄력적 IP를 조회하여 자동 할당하게 됩니다.
+위 프롬프트는 두 AI Tool 모두 ENI를 새로 생성하는 방법이기 때문에 다시 시도해보았습니다.
+
+* 프롬프트
+```
+I want to create a Terraform script to create an AWS NAT Gateway.
+In the AWS Console, when creating a NAT Gateway, clicking the orange "Allocate Elastic IP" button allocates a new IP address.
+I want to avoid allocating a new Elastic IP in Terraform. Instead, I want to retrieve the ID of an existing Elastic IP that is already created in my AWS account and assign it to the NAT Gateway. How can I achieve this in Terraform?
+```
+
+* Amazon Q
+  - `data` block 사용법과 variable로 파라미터화하여 flexible하게 스크립트 설계하는 방법 제시
+* Copilot(GPT-4o)
+  - 기존 스크립트에 `data` block 추가
+
+
+
+
+
+
+
+<br/>
+
 👏 **생성 성공**
 
 ### e. Routing Table 생성
@@ -331,6 +386,20 @@ osj-terraform-with-{aq | cp}-igw
 * 여러 개의 묶음 자원을 생성하는 스크립트 요청
 
 각 카테고리마다 생산성, 편의성, 정확성 측면에서 Console, Copilot(GPT-4o), Amazon Q Dev.를 표 형태로 비교 분석합니다.
+
+<br/>
+
+| Evaluation Criteria                | GitHub Copilot (GPT-4o)                         | Amazon Q                                    | Notes / Observations                        |
+|-----------------------------------|-------------------------------------------------|---------------------------------------------|---------------------------------------------|
+| ⏱️ Time Efficiency                | [e.g., 5 mins]                                  | [e.g., 7 mins]                               | Time to first usable version                |
+| 🔧 Scalability (Change Ease)      | [Easy / Moderate / Hard]                        | [Easy / Moderate / Hard]                    | Ease of modifying/expanding infrastructure  |
+| ❌ Error Rate                     | [e.g., 1 error, invalid resource]               | [e.g., no errors]                            | Describe what failed                        |
+| 🔁 Reproducibility                | [Consistent / Varies]                           | [Consistent / Varies]                        | Test with same prompt twice                 |
+| 📚 Learning Curve                | [Shallow / Moderate / Steep]                   | [Shallow / Moderate / Steep]                | Based on initial experience                 |
+| 🧩 VSCode Integration            | [Smooth / Limited / Buggy]                      | [Smooth / Limited / Buggy]                  | Features like inline assist, chat, etc.     |
+| 🧠 Prompt Complexity Sensitivity | [High / Medium / Low]                           | [High / Medium / Low]                       | Does it need very detailed prompts?         |
+
+<br/>
 
 
 :white_check_mark: 독립적인 자원 생성에 대한 스크립트 요청
