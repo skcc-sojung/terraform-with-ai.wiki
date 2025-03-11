@@ -103,7 +103,7 @@
 
 📌 **AI**
 
-#### AI > Try 1
+#### ▶ Try 1
 
 * 프롬프트
 
@@ -119,7 +119,7 @@ Tell me how to make AWS VPC with terraform and write the script.
 
 <br/>
 
-#### AI > Try 2
+#### ▶ Try 2
 위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 프롬프트에 커스텀 정보 추가해서 재질의
 
 ```
