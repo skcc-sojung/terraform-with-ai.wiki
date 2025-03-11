@@ -482,11 +482,67 @@ Write a Terraform script to associate subnets with their respective AWS Route Ta
 <br/>
 
 ### g. Routing Table에 라우팅 작업
+
+* osj-terraform-with-{aq | cp}-pub-rt 라우팅 추가
+  - 대상(CIDR): 0.0.0.0/0
+  - 대상(위치): 인터넷 게이트웨이(osj-terraform-with-{aq | cp}-igw)
+* osj-terraform-with-{aq | cp}-prv-ap-rt 라우팅 추가
+  - 대상(CIDR): 0.0.0.0/0
+  - 대상(위치): NAT 게이트웨이(osj-terraform-with-{aq | cp}-nat)
+* osj-terraform-with-{aq | cp}-prv-db-rt 라우팅 필요 없음
+
+<br/>
+
 📌 **Console**
+라우팅 테이블 우측 상단 작업 선택 > 라우팅 편집 > 라우팅 추가
+
+![image](https://github.com/user-attachments/assets/38657c58-b7a4-4f11-a8fc-e7d6c8db381d)
+
+<br/>
+
 📌 **AI**
 #### ▶ Try 1
+
+* 프롬프트
+```
+Write a Terraform script to add routes to specific AWS Route Tables.
+
+* For the route table osj-terraform-with-{aq | cp}-pub-rt, add a route:
+  - Destination CIDR block: 0.0.0.0/0
+  - Target: Internet Gateway (osj-terraform-with-{aq | cp}-igw)
+
+* For the route table osj-terraform-with-{aq | cp}-prv-ap-rt, add a route:
+  - Destination CIDR block: 0.0.0.0/0
+  - Target: NAT Gateway (osj-terraform-with-{aq | cp}-nat)
+
+* For the route table osj-terraform-with-{aq | cp}-prv-db-rt, no routing configuration is needed.
+
+Use the `aws_route` resource in Terraform and consider using variables for dynamic referencing where appropriate.
+```
+<br/>
+
+* AmazonQ
+  - `aws_route`에서 지원하지 않는 dynamic 블록을 스크립트에 생성하여 에러 발생
+  - configuration과 key features에 대한 설명이 구체적임
+
+![image](https://github.com/user-attachments/assets/fb242c29-7844-4cea-be9f-07a956b00d13)
+
+<br/>
+
+* Copilot(GPT-4o)
+  - 독립적인 `aws_route` 리소스 생성
+
+<br/>
+
 👏 **작업 성공**
 
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/add-routes-to-rt
+
+![image](https://github.com/user-attachments/assets/07d727d3-d0cd-42b6-a093-8b78746d856d)
+![image](https://github.com/user-attachments/assets/4014b2e9-abd6-46af-a7a1-2962525e8941)
+
+
+<br/>
 
 ## 3-2. 웹 서버 구성
 
