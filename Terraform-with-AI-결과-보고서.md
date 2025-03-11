@@ -106,7 +106,6 @@
 #### ▶ Try 1
 
 * 프롬프트
-
 ```
 Tell me how to make AWS VPC with terraform and write the script.
 ```
@@ -114,14 +113,19 @@ Tell me how to make AWS VPC with terraform and write the script.
 
 ![image (3)](https://github.com/user-attachments/assets/605dc222-e437-40a4-b234-8676625155cf)
 
-* Amazon Q: 모듈로 나눠서 알려줌 / 명령어 입력 순서도 자세함 
-* Copilot: main.tf 하나로 통일해서 알려줌 / 다른 리소스(서브넷, IGW, 라우팅 테이블 등)까지 한 번에 생성해버림
+* Amazon Q 
+  - `main.tf`, `variables.tf`, `outputs.tf` 나눠서 알려줌 
+  - 스크립트 설명과 명령어 입력 순서 자세함
+* Copilot 
+  - `main.tf` 하나의 통합된 파일로 알려 줌 
+  - 요청하지 않은 다른 리소스(서브넷, IGW, 라우팅 테이블 등)까지 한 번에 생성해버림
 
 <br/>
 
 #### ▶ Try 2
 위 방식의 답변은 리소스 옵션들이 custom 되어 있지 않아 프롬프트에 커스텀 정보 추가해서 재질의
 
+* 프롬프트
 ```
 Create an AWS VPC with the following specifications:
 Resource to create: VPC only 
@@ -131,7 +135,7 @@ IPv6 CIDR block: None
 Tenancy: Default
 ```
 
-* 프롬프트 입력값으로 주지 않은 `tag name` 과 `region=ap-northeast-2` 만 스크립트 수동 변경 
+  - 프롬프트 입력값으로 주지 않은 `tag name` 과 `region=ap-northeast-2` 만 스크립트 수동 변경 
 
 <br/>
 
@@ -180,6 +184,7 @@ Tenancy: Default
 
 📌 **AI**
 #### ▶ Try 1
+
 * 프롬프트
 ```
 Write a Terraform script that creates AWS Subnets with the following configuration:
@@ -213,8 +218,8 @@ IPv4 CIDR Block: 100.0.50.0/24
 <br/>
 
 #### ▶ Try 2
-반복되는 코드를 줄이고 싶어 모듈화된 스크립트를 얻고자 시도해봄
-질의 처음 문장 `Write a Terraform script` -> `Write Terraform scripts` 로 변경 후 재시도
+반복되는 코드를 줄이고자 프롬프트 재작성.
+질의 처음 문장 `Write a Terraform script` -> `Write Terraform scripts` 로 변경 후 다시 시도.
 
 * 프롬프트
 ```
@@ -245,7 +250,8 @@ Can you create a Terraform configuration using a modular approach with seperate 
 <br/>
 
 👏 **생성 성공**
-- 최종 스크립트 확인: 
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-subnets
+
 
 ![image](https://github.com/user-attachments/assets/a9de506f-47a6-4753-b194-54e3cc47fb35)
 
@@ -262,6 +268,7 @@ Can you create a Terraform configuration using a modular approach with seperate 
 
 📌 **AI**
 #### ▶ Try 1
+
 * 프롬프트
 ```
 Generate a Terraform script to create an AWS Internet Gateway (IGW).
@@ -270,12 +277,18 @@ osj-terraform-with-{aq | cp}-igw
 (Note: either "aq" or "cp" will be selected as the environment identifier.)
 ```
 
-* AmzaonQ: configuration에 대한 상세 설명 제공 / 이미 존재하는 VPC 생성 코드 생략
-* Copilot(GPT-4o): 스크립트만 제공하고 스크립트에 대한 상세 설명 생략 / VPC, Subnet에 대한 전체 코드 제공
+* AmzaonQ
+  - configuration에 대한 상세 설명 제공
+  - 이미 존재하는 VPC 생성 코드 생략
+* Copilot(GPT-4o)
+  - 스크립트만 제공하고 스크립트에 대한 상세 설명 생략
+  - VPC, Subnet에 대한 전체 코드 제공
 
 <br/>
 
 👏 **생성 성공**
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-igw
+
 ![image](https://github.com/user-attachments/assets/72d7f93c-e222-45a7-994b-6d12e19f5f7d)
 
 <br/>
@@ -295,6 +308,7 @@ osj-terraform-with-{aq | cp}-igw
 
 📌 **AI**
 #### ▶ Try 1
+
 * 프롬프트
 ```
 Create a Terraform script to create an AWS NAT Gateway with the following specifications:
@@ -319,6 +333,8 @@ Elastic IP allocation ID: Select "Elastic IP allocation"
 
 ![image](https://github.com/user-attachments/assets/49f70fee-524f-441a-a09d-8d2df3192e3a)
 
+<br/>
+
 #### ▶ Try 2
 AWS Console에서 NAT 게이트웨이를 생성할 때, "탄력적 IP 할당" 주황 버튼을 클릭하면 기존 계정 조직에 존재하던 탄력적 IP를 조회하여 자동 할당하게 됩니다.
 위 프롬프트는 두 AI Tool 모두 ENI를 새로 생성하는 방법이기 때문에 다시 시도해보았습니다.
@@ -336,14 +352,15 @@ I want to avoid allocating a new Elastic IP in Terraform. Instead, I want to ret
   - 기존 스크립트에 `data` block 추가
 
 
-
-
-
-
-
 <br/>
 
 👏 **생성 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-natgw
+
+![image](https://github.com/user-attachments/assets/f40d75f1-1a7c-4183-8cd0-819bd9fda53b)
+
+<br/>
 
 ### e. Routing Table 생성
 📌 **Console**
