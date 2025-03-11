@@ -545,6 +545,9 @@ Use the `aws_route` resource in Terraform and consider using variables for dynam
 <br/>
 
 ## 3-2. 웹 서버 구성
+![image](https://github.com/user-attachments/assets/64767928-e501-466f-8f07-9676003f515c)
+
+
 
 ## 3-3. 데이터베이스 구성
 
