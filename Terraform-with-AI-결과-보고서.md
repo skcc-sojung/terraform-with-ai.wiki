@@ -549,6 +549,121 @@ Use the `aws_route` resource in Terraform and consider using variables for dynam
 
 <br/>
 
+### a. 웹 서버 생성
+* 이름 : osj-terraform-with-{aq | cp}-app-1
+* Amazon Machine Image(AMI) : Amazon Linux 2023 AMI
+* 아키텍처 : 64비트(x86)
+* 인스턴스 유형 : t2.micro
+* 키 페어 : 새 키 페어 생성
+    - 키 페어 이름 : osj-terraform-with-{aq | cp}-key
+    - 키 페어 유형 : RSA
+    - 프라이빗 키 파일 형식 : .pem
+* 네트워크 설정
+    - VPC : osj-terraform-with-{aq | cp}-vpc
+    - 서브넷 : osj-terraform-with-{aq | cp}-prv-ap-{a|c}
+    - 퍼블릭 IP 자동 할당 : 비활성화
+    - 방화벽(보안 그룹) : 보안 그룹 생성
+        - 보안 그룹 이름 : osj-terraform-with-{aq | cp}-ec2-sg
+* 스토리지 구성 : 8GiB gp3
+* 고급 세부 정보
+   - 사용자 데이터: ../user_data.sh
+
+<br/>
+
+📌 **Console**
+![image](https://github.com/user-attachments/assets/98ed2f5c-1d4c-4470-a4ab-d4e7a15c8a4c)
+
+<br/>
+
+📌 **AI**
+#### ▶ Try 1
+* Prompt
+```
+Write Terraform scripts to create an AWS EC2 instance with the following configuration:
+ * Name: osj-terraform-with-{aq | cp}-app-1
+ * Amazon Machine Image (AMI): Amazon Linux 2023 AMI
+ * Architecture: 64-bit (x86)
+ * Instance Type: t2.micro
+ * Key Pair
+     - Create a new key pair
+     - Key pair name: osj-terraform-with-{aq | cp}-key
+     - Key type: RSA
+     - Private key file format: .pem
+ * Network Settings:
+     - VPC: osj-terraform-with-{aq | cp}-vpc
+     - Subnet: osj-terraform-with-{aq | cp}-prv-ap-{a|c}
+     - Auto-assign public IP: disabled
+ * Security Group:
+     - Create a new security group
+     - Security group name: osj-terraform-with-{aq | cp}-ec2-sg
+ * Storage:
+     - Root volume size: 8 GiB
+     - Volume type: gp3
+ * Advanced Settings:
+     - Use the file ../user_data.sh as the user data script
+ 
+Use Terraform resources such as aws_instance, aws_key_pair, aws_security_group, and necessary dependencies. Assume the VPC and subnet already exist.
+```
+
+<br/>
+
+* AmazonQ
+  - AMI Name만으로는 정보가 부족하여 AMI volume snapshot 크기와 지정한 볼륨 용량에 비해 커서 (30GB != 8GB) 에러 발생
+  
+* Copilot(GPT-4o)
+  - AMI Name만으로는 정보가 부족하여 AMI volume snapshot 크기와 지정한 볼륨 용량에 비해 커서 (30GB != 8GB) 에러 발생
+  - key pair 생성하는 법 안 알려주고 알아서 pub 파일 다운 받아 직접 path 등록하라고 함
+  - 보안 그룹의 `ingress`, `egress` rule 자동 지정
+  - 프롬프트 무시하고 vpc와 subnet 새로 생성해버림
+
+<br/>
+
+#### ▶ Try 2
+ec2 instance 2개 생성 요청으로 스크립트 변경
+
+<br/>
+
+* Prompt
+```
+How can I create two EC2 instances using Terraform where only the subnet and tag name are different?
+```
+
+* AmazonQ
+  - `data` block과 `local` block 사용하여 스크립트 제시
+* Copilot(GPT-4o)
+  - `count` 변수 활용, `variable`에 subnet id 직접 작성하여 인덱스 접근 방식으로 스크립트 제시
+
+<br/>
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+![image](https://github.com/user-attachments/assets/293378c6-4d95-4227-aa13-f4fafa969948)
+
+<br/>
+
+### b. Target Group 생성
+📌 **Console**
+
+📌 **AI**
+#### ▶ Try 1
+
+👏 **작업 성공**
+- 최종 스크립트 확인:
+<br/>
+
+### c. Load Balancer 생성
+📌 **Console**
+
+📌 **AI**
+#### ▶ Try 1
+
+👏 **작업 성공**
+- 최종 스크립트 확인:
+<br/>
+
+
 ## 3-3. 데이터베이스 구성
 ![image](https://github.com/user-attachments/assets/f9101f75-608d-43fe-9210-3e73c65fce3a)
 
