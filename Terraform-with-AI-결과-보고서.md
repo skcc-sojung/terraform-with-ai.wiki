@@ -1107,8 +1107,6 @@ Write a Terraform script to connect a web server to a database by configuring se
 
 * 프롬프트
 ```
-### English Prompt for AI
-
 Write a Terraform script to:
 1. Create an IAM role for EC2 to test database communication.
 2. Attach the IAM role to an existing EC2 instance.
@@ -1142,14 +1140,127 @@ Write a Terraform script to:
 <br/>
 
 ### a. 백업 구성
+* 백업 볼트 생성
+  * 웹 서버 백업 볼트
+    - 백업 볼트 이름: osj-terraform-with-{aq | cp}-ec2-backup-vault
+    - 암호화 키: aws/backup
+  * 데이터베이스 백업 볼트
+    - 백업 볼트 이름: osj-terraform-with-{aq | cp}-rds-backup-vault
+    - 암호화 키: aws/backup
+
+* 백업 계획 생성
+  * 웹 서버 백업 계획
+    - 백업 계획 옵션: 새 계획 수립
+    - 백업 계획 이름: osj-terraform-with-{aq | cp}-ec2-backup-plan
+    - 백업 규칙 이름: osj-terraform-with-{aq | cp}-ec2-backup-rule
+    - 백업 볼트: osj-terraform-with-{aq | cp}-ec2-backup-vault
+    - 백업 빈도: 매일
+    - 백업 기간
+      - 시작 시간: 0시 (Asia/Seoul)
+      - 내에서 시작: 8시간
+      - 다음 시간 내에 완료: 7일
+    - 콜드 스토리지로 전환: false
+    - 보존 기간: 14일
+    - 리소스 할당 이름: osj-terraform-with-{aq | cp}-ec2-resource-assign
+    - IAM 역할: 기본 역할
+    - 리소스 선택
+      - 리소스 선택 정의: 특정 리소스 유형 포함
+      - 특정 리소스 유형 선택: EC2
+      - 인스턴스 ID: osj-terraform-with-{aq | cp}-app-1, osj-terraform-with-{aq | cp}-app-2
+  * DB 백업 계획
+    - 백업 계획 옵션: 새 계획 수립
+    - 백업 계획 이름: osj-terraform-with-{aq | cp}-rds-backup-plan
+    - 백업 규칙 이름: osj-terraform-with-{aq | cp}-rds-backup-rule
+    - 백업 볼트: osj-terraform-with-{aq | cp}-rds-backup-vault
+    - 백업 빈도: 매일
+    - 백업 기간
+      - 시작 시간: 0시 (Asia/Seoul)
+      - 내에서 시작: 8시간
+      - 다음 시간 내에 완료: 7일
+    - 콜드 스토리지로 전환: false
+    - 보존 기간: 14일
+    - 리소스 할당 이름: osj-terraform-with-{aq | cp}-rds-resource-assign
+    - IAM 역할: 기본 역할
+    - 리소스 선택
+      - 리소스 선택 정의: 특정 리소스 유형 포함
+      - 특정 리소스 유형 선택: RDS
+      - 인스턴스 ID: osj-terraform-with-{aq | cp}-rds
+
+<br/>
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/8e1eebad-39ad-4fdc-8999-19c87024c7b9)
+![image](https://github.com/user-attachments/assets/a1311186-36e2-4052-8fc6-8a8dc02b8bd9)
+
+
+<br/>
+
 📌 **AI**
 #### ▶ Try 1
 
 * 프롬프트
+```
+Write a Terraform script that does the following:
+
+---
+
+### 1. Create Backup Vaults
+
+#### Web Server Backup Vault
+- Backup vault name: `osj-terraform-with-{aq | cp}-ec2-backup-vault`
+- Encryption key: `aws/backup`
+
+#### Database Backup Vault
+- Backup vault name: `osj-terraform-with-{aq | cp}-rds-backup-vault`
+- Encryption key: `aws/backup`
+
+---
+
+### 2. Create Backup Plans
+
+#### Web Server Backup Plan
+- Plan type: Create a new backup plan
+- Backup plan name: `osj-terraform-with-{aq | cp}-ec2-backup-plan`
+- Backup rule name: `osj-terraform-with-{aq | cp}-ec2-backup-rule`
+- Backup vault: `osj-terraform-with-{aq | cp}-ec2-backup-vault`
+- Backup frequency: Daily
+- Backup window:
+  - Start time: 00:00 (Asia/Seoul time zone)
+  - Start within: 8 hours
+  - Complete within: 7 days
+- Transition to cold storage: false
+- Retention period: 14 days
+- Resource assignment name: `osj-terraform-with-{aq | cp}-ec2-resource-assign`
+- IAM role: Default AWS Backup role
+- Resource selection:
+  - Type: Include specific resource types
+  - Resource type: EC2
+  - Instance IDs: `osj-terraform-with-{aq | cp}-app-1`, `osj-terraform-with-{aq | cp}-app-2`
+
+#### Database Backup Plan
+- Plan type: Create a new backup plan
+- Backup plan name: `osj-terraform-with-{aq | cp}-rds-backup-plan`
+- Backup rule name: `osj-terraform-with-{aq | cp}-rds-backup-rule`
+- Backup vault: `osj-terraform-with-{aq | cp}-rds-backup-vault`
+- Backup frequency: Daily
+- Backup window:
+  - Start time: 00:00 (Asia/Seoul time zone)
+  - Start within: 8 hours
+  - Complete within: 7 days
+- Transition to cold storage: false
+- Retention period: 14 days
+- Resource assignment name: `osj-terraform-with-{aq | cp}-rds-resource-assign`
+- IAM role: Default AWS Backup role
+- Resource selection:
+  - Type: Include specific resource types
+  - Resource type: RDS
+  - Instance ID: `osj-terraform-with-{aq | cp}-rds`
+```
 
 * AmazonQ
 * Copilot(GPT-4o)
+
+<br/>
 
 👏 **작업 성공**
 
@@ -1158,13 +1269,42 @@ Write a Terraform script to:
 <br/>
 
 ### b. CloudTrail 구성
+* CloudTrail 추적 생성
+  - 추적 이름: osj-terraform-with-{aq | cp}-cloudtrail
+  - 스토리지 위치: 새 S3 버킷 생성
+  - 추적 로그 버킷 및 폴더: osj-terraform-with-{aq | cp}-cloudtrail-logs
+  - AWS KMS 별칭: osj-terraform-with-{aq | cp}-cloudtrail-kms
+  - 이벤트 유형: 관리 이벤트
+  - API 활동: 읽기, 쓰기
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/14bb1281-c8d2-4d86-a7fe-f2c0a340047f)
+
+<br/>
+
 📌 **AI**
 #### ▶ Try 1
 
 * 프롬프트
+```
+Write a Terraform script that creates an AWS CloudTrail configuration with the following settings:
+
+---
+
+### 1. CloudTrail Trail
+- Trail name: `osj-terraform-with-{aq | cp}-cloudtrail`
+- Storage location: Create a new S3 bucket
+- S3 bucket and folder for CloudTrail logs: `osj-terraform-with-{aq | cp}-cloudtrail-logs`
+- AWS KMS key alias for log encryption: `osj-terraform-with-{aq | cp}-cloudtrail-kms`
+- Event type: Management events only
+- API activity to log: Read and Write operations
+
+```
+
 * AmazonQ
 * Copilot(GPT-4o)
+
+<br/>
 
 👏 **작업 성공**
 
@@ -1173,13 +1313,101 @@ Write a Terraform script to:
 <br/>
 
 ### c. 네트워크 모니터링 구성
+* CloudWatch 로그 그룹 생성
+  - 로그 그룹 이름: osj-terraform-with-{aq | cp}-vpc-log-groups
+  - 보존 설정: 1주(7일)
+* IAM 정책 생성
+  - 정책 편집기: JSON
+  - 코드
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogGroups",
+                "logs:DescribeLogStreams"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
+* IAM 역할 생성
+  - 역할 이름: osj-terraform-with-{aq | cp}-vpc-flow-log-rule
+  - 신뢰할 수 있는 엔티티 유형: 사용자 지정 신뢰 정책
+  - 사용자 지정 신뢰 정책 json
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "vpc-flow-logs.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+```
+
+* VPC(osj-terraform-with-{aq | cp}-vpc) 플로우 로그 생성
+  - 이름: osj-terraform-with-{aq | cp}-vpc-flow-logs
+  - 필터: 모두
+  - 대상: CloudWatch Logs로 전송
+  - 대상 로그 그룹: osj-terraform-with-{aq | cp}-vpc-log-groups
+  - IAM 역할: osj-terraform-with-{aq | cp}-vpc-flow-log-role
+  - 로그 레코드 형식: AWS 기본 형식
+
+
+<br/>
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/f784f777-ffe1-4684-8d5d-567daec71a6e)
+![image](https://github.com/user-attachments/assets/e6625b0e-8d9c-4f07-a280-badd65fc040d)
+![image](https://github.com/user-attachments/assets/14de9950-5bbc-40e1-a1eb-68c0746ea849)
+
+
+
 📌 **AI**
 #### ▶ Try 1
 
 * 프롬프트
+```
+Create a Terraform script to configure network monitoring on AWS.
+
+- **Create a CloudWatch Log Group**
+  - Log Group Name: osj-terraform-with-{aq | cp}-vpc-log-groups
+  - Retention Settings: 1 week (7 days)
+
+- **Create an IAM Policy**
+  - Policy Editor: JSON
+  - Code: json
+
+- **Create an IAM Role**
+  - Role Name: osj-terraform-with-{aq | cp}-vpc-flow-log-rule
+  - Trusted Entity Type: Custom Trust Policy
+  - Custom Trust Policy: json
+
+- **Create VPC Flow Logs for VPC (osj-terraform-with-{aq | cp}-vpc)**
+  - Name: osj-terraform-with-{aq | cp}-vpc-flow-logs
+  - Filter: All
+  - Destination: Send to CloudWatch Logs
+  - Target Log Group: osj-terraform-with-{aq | cp}-vpc-log-groups
+  - IAM Role: osj-terraform-with-{aq | cp}-vpc-flow-log-role
+  - Log Record Format: AWS default format
+```
+
 * AmazonQ
 * Copilot(GPT-4o)
+
+<br/>
 
 👏 **작업 성공**
 
@@ -1188,13 +1416,53 @@ Write a Terraform script to:
 <br/>
 
 ### d. WAF 구성
+* WAF > Web ACL 생성
+  - WEB ACL details
+    - Name: osj-terraform-with-{aq | cp}-waf
+    - CloudWatch metric name: osj-terraform-with-{aq | cp}-waf
+    - Resource type: Regional resources
+    - Region: Asia Pacific (Seoul)
+  - Add Associated AWS resources
+    - Resource type: Application Load Balancer(osj-terraform-with-{aq | cp}-alb)
+  - Add Rules
+    - Add managed rule groups
+    - AWS managed rule groups -> Core rule set
+  - Default action: Allow
+
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/6ffb9da5-1025-482e-acae-9f9a603a8000)
+
+<br/>
+
 📌 **AI**
 #### ▶ Try 1
 
 * 프롬프트
+```
+Create a Terraform script to configure a Web ACL for AWS WAF.
+
+- **Create a Web ACL**
+  - Web ACL Details:
+    - Name: osj-terraform-with-{aq | cp}-waf
+    - CloudWatch Metric Name: osj-terraform-with-{aq | cp}-waf
+    - Resource Type: Regional resources
+    - Region: Asia Pacific (Seoul)
+
+- **Add Associated AWS Resources**
+  - Resource Type: Application Load Balancer (osj-terraform-with-{aq | cp}-alb)
+
+- **Add Rules**
+  - Add Managed Rule Groups:
+    - AWS Managed Rule Groups -> Core Rule Set
+
+- **Default Action: Allow**
+```
+
 * AmazonQ
 * Copilot(GPT-4o)
+
+<br/>
 
 👏 **작업 성공**
 
