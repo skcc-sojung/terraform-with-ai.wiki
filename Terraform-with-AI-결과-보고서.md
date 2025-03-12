@@ -615,6 +615,7 @@ Use Terraform resources such as aws_instance, aws_key_pair, aws_security_group, 
   - key pair 생성하는 법 안 알려주고 알아서 pub 파일 다운 받아 직접 path 등록하라고 함
   - 보안 그룹의 `ingress`, `egress` rule 자동 지정
   - 프롬프트 무시하고 vpc와 subnet 새로 생성해버림
+  - security group name 누락
 
 <br/>
 
@@ -643,14 +644,81 @@ How can I create two EC2 instances using Terraform where only the subnet and tag
 
 <br/>
 
+### a-2. Security Group 인바운드 규칙 수정
+* 보안 그룹: osj-terraform-with-{aq | cp}-ec2-sg
+* 인바운드 규칙
+  - 규칙 1
+    - 유형: 사용자 지정 TCP
+    - 프로토콜: TCP
+    - 포트 범위: 80
+    - 소스: 100.0.0.0/24
+    - 설명: osj-terraform-with-{aq | cp}-pub-a-CIDR
+  - 규칙 2
+    - 유형: 사용자 지정 TCP
+    - 프로토콜: TCP
+    - 포트 범위: 80
+    - 소스: 100.0.10.0/24
+    - 설명: osj-terraform-with-{aq | cp}-pub-c-CIDR
+
+<br/>
+
+📌 **Console**
+![image](https://github.com/user-attachments/assets/267282f6-b7c9-4f61-ad6a-64ddf6dcd6d1)
+
+<br/>
+
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+```
+Generate a Terraform script to modify the inbound rules of a Security Group.
+
+* Security Group Name: osj-terraform-with-{aq | cp}-ec2-sg
+* Inbound Rules:
+  * Rule 1:
+    - Type: Custom TCP
+    - Protocol: TCP
+    - Port Range: 80
+    - Source: 100.0.0.0/24
+    - Description: osj-terraform-with-{aq | cp}-pub-a-CIDR
+  * Rule 2:
+    - Type: Custom TCP
+    - Protocol: TCP
+    - Port Range: 80
+    - Source: 100.0.10.0/24
+    - Description: osj-terraform-with-{aq | cp}-pub-c-CIDR
+```
+
+<br/>
+
+* AmazonQ
+  - security group rule 리소스를 하나씩 생성하는 방안과 local 블록을 통해 더 유지관리하기 쉬운 방안 두 가지 제안
+* Copilot(GPT-4o)
+  - security group 리소스 내부 ingress block 하나씩 생성
+
+<br/>
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/modify-sg-rules
+
+![image](https://github.com/user-attachments/assets/d90a47cf-d81d-496e-be83-efe15703ea75)
+
+
+<br/>
+
+
 ### b. Target Group 생성
+
+
 📌 **Console**
 
 📌 **AI**
 #### ▶ Try 1
 
 👏 **작업 성공**
-- 최종 스크립트 확인:
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
 <br/>
 
 ### c. Load Balancer 생성
@@ -660,7 +728,7 @@ How can I create two EC2 instances using Terraform where only the subnet and tag
 #### ▶ Try 1
 
 👏 **작업 성공**
-- 최종 스크립트 확인:
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
 <br/>
 
 
