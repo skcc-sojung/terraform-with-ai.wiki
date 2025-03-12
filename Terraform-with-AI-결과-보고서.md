@@ -710,15 +710,53 @@ Generate a Terraform script to modify the inbound rules of a Security Group.
 
 
 ### b. Target Group 생성
+* 대상 유형 선택: 인스턴스
+* 대상 그룹 이름: osj-terraform-with-{aq | cp}-target-group
+* 프로토콜, 포트: HTTP:80
+* VPC: osj-terraform-with-{aq | cp}-vpc
+* EC2 연결: 아래에 보류 중인 것으로 포함
+  - osj-terraform-with-{aq | cp}-app-1
+  - osj-terraform-with-{aq | cp}-app-2
 
 
 📌 **Console**
+![image](https://github.com/user-attachments/assets/36955963-b015-402f-ac56-c9ba12d5ab95)
+
+<br/>
 
 📌 **AI**
 #### ▶ Try 1
 
+* 프롬프트
+```
+Write a Terraform script to create an AWS Target Group with the following configuration:
+* Target type: instance
+* Target group name: osj-terraform-with-{aq | cp}-target-group
+* Protocol and port: HTTP:80
+* VPC: osj-terraform-with-{aq | cp}-vpc
+* Register the following EC2 instances as targets (assumed to be created beforehand and their instance IDs available):
+  - osj-terraform-with-{aq | cp}-app-1
+  - osj-terraform-with-{aq | cp}-app-2
+```
+
+<br/>
+
+* 사전에 이름 글자 제한 막아주지 못해서 생기는 에러
+![image](https://github.com/user-attachments/assets/811ac7da-1bfe-44f2-b42b-37dbe61bee3b)
+
+* AmazonQ
+  - 처음 답변이 기존 코드를 참조하지 않는 듯하여 '@File > amazonQ/main.tf` 파일 추가해서 질의하니 답변 괜찮음
+* Copilot(GPT-4o)
+  - `aws_instance` id 직접 `variables.tf`에 입력하라는 점이 맘에 안 들어서 재질의 후 답변 얻음
+
+<br/>
+
+
 👏 **작업 성공**
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-target-group
+
+![image](https://github.com/user-attachments/assets/5ffffe23-d359-433b-839b-c261383b67ad)
+
 <br/>
 
 ### c. Load Balancer 생성
