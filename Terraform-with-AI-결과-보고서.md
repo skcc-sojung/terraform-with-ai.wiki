@@ -644,7 +644,7 @@ How can I create two EC2 instances using Terraform where only the subnet and tag
 
 <br/>
 
-### a-2. Security Group 인바운드 규칙 수정
+### a+. Security Group 인바운드 규칙 수정
 * 보안 그룹: osj-terraform-with-{aq | cp}-ec2-sg
 * 인바운드 규칙
   - 규칙 1
@@ -760,15 +760,118 @@ Write a Terraform script to create an AWS Target Group with the following config
 <br/>
 
 ### c. Load Balancer 생성
+* Security Group 생성
+  * 보안 그룹 이름: osj-terraform-with-{aq | cp}-alb-sg
+  * 설명: security group for load balancer
+  * VPC: osj-terraform-with-{aq | cp}-vpc
+  * 인바운드 규칙
+    - 규칙 1
+      - 유형: 사용자 지정 TCP
+      - 프로토콜: TCP
+      - 포트 범위: 80
+      - 소스: 0.0.0.0/0
+  * 아웃바운드 규칙
+    - 규칙 1
+      - 유형: 모든 트래픽
+      - 프로토콜: 전체
+      - 포트 범위: 전체
+      - 소스: 0.0.0.0/0
+* Load Balancer 생성
+  * 로드 밸런서 이름: osj-terraform-with-{aq | cp}-alb
+  * 체계: 인터넷 경계
+  * IP 주소 유형: IPv4
+  * 네트워크 매핑
+    - VPC: osj-terraform-with-{aq | cp}-vpc
+    - 매핑
+      - ap-northeast-2a: osj-terraform-with-{aq | cp}-pub-a
+      - ap-northeast-2c: osj-terraform-with-{aq | cp}-pub-c
+  * 보안 그룹: osj-terraform-with-{aq | cp}-alb-sg
+  * 리스너 및 라우팅
+    - 프로토콜: HTTP
+    - 포트: 80
+    - 기본 작업: osj-terraform-with-{aq | cp}-tg
+
+<br/>
+
 📌 **Console**
+![image](https://github.com/user-attachments/assets/25ae92d8-fc05-4ac0-8a46-16d1c336fea1)
+
+<br/>
 
 📌 **AI**
 #### ▶ Try 1
 
-👏 **작업 성공**
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+* 프롬프트
+```
+Write a Terraform script that creates an AWS Security Group and an Application Load Balancer with the following configuration:
+
+* Security Group Configuration:
+  * Name: osj-terraform-with-{aq | cp}-alb-sg
+  * Description: "security group for load balancer"
+  * VPC: osj-terraform-with-{aq | cp}-vpc
+  * Inbound Rule:
+    - Type: Custom TCP
+    - Protocol: TCP
+    - Port Range: 80
+    - Source: 0.0.0.0/0
+  * Outbound Rule:
+    - Type: All Traffic
+    - Protocol: All
+    - Port Range: All
+    - Destination: 0.0.0.0/0
+
+* Application Load Balancer Configuration:
+  * Name: osj-terraform-with-{aq | cp}-alb
+  * Scheme: internet-facing
+  * IP address type: IPv4
+  * VPC: osj-terraform-with-{aq | cp}-vpc
+  * Subnet mappings:
+    - ap-northeast-2a: osj-terraform-with-{aq | cp}-pub-a
+    - ap-northeast-2c: osj-terraform-with-{aq | cp}-pub-c
+  * Security Group: osj-terraform-with-{aq | cp}-alb-sg
+  * Listener:
+    - Protocol: HTTP
+    - Port: 80
+    - Default action: forward to target group osj-terraform-with-{aq | cp}-tg
+```
+
+* AmazonQ
+  - local block 사용 x
+  
+* Copilot(GPT-4o)
+  - 요청대로 잘 생성
+
+
 <br/>
 
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+![image](https://github.com/user-attachments/assets/44e5e5cb-ec0d-4fb0-98bc-31f0a1fe9a90)
+
+
+<br/>
+
+### 👏 최종 웹 서버 접속 테스트
+
+* AWS Console
+![image](https://github.com/user-attachments/assets/9c0c0859-5452-41d0-a64c-689d9bfe0168)
+
+<br/>
+
+* amazonQ
+![image](https://github.com/user-attachments/assets/843a3d05-efac-4c4e-b66b-f4410e71a837)
+
+<br/>
+
+* Copilot(GPT-4o)
+![image](https://github.com/user-attachments/assets/4a5af223-4018-415d-aee9-ecd2283fc85e)
+
+
+
+<br/>
+<br/>
 
 ## 3-3. 데이터베이스 구성
 ![image](https://github.com/user-attachments/assets/f9101f75-608d-43fe-9210-3e73c65fce3a)
