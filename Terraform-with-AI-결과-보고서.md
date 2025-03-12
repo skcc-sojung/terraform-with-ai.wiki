@@ -878,10 +878,329 @@ Write a Terraform script that creates an AWS Security Group and an Application L
 
 <br/>
 
+### a. 서브넷 그룹 생성
+* 이름: osj-terraform-with-{aq | cp}-db-sbg
+* 설명: subnet group for osj-terraform-with-{aq | cp} db
+* VPC: osj-terraform-with-{aq | cp}-vpc
+* 서브넷 추가
+  - 가용 영역: ap-northeast-2a, ap-northeast-2c
+  - 서브넷: osj-terraform-with-{aq | cp}-prv-db-a (100.0.40.0/24), osj-terraform-with-{aq | cp}-prv-db-c (100.0.50.0/24)
+
+<br/>
+
+📌 **Console**
+![image](https://github.com/user-attachments/assets/b8a2cd39-4c2a-4f20-8af4-83387981ee51)
+
+<br/>
+
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+```
+Write a Terraform script to create an Amazon RDS DB subnet group with the following configuration:
+* Name: osj-terraform-with-{aq | cp}-db-sbg
+* Description: subnet group for osj-terraform-with-{aq | cp} db
+* VPC: osj-terraform-with-{aq | cp}-vpc
+* Subnets:
+  - Availability Zone ap-northeast-2a: Subnet osj-terraform-with-{aq | cp}-prv-db-a (CIDR: 100.0.40.0/24)
+  - Availability Zone ap-northeast-2c: Subnet osj-terraform-with-{aq | cp}-prv-db-c (CIDR: 100.0.50.0/24)
+```
+* AmazonQ
+* Copilot(GPT-4o)
+
+<br/>
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
+
+### b. RDS 생성
+* 데이터베이스 생성 방식 선택: 표준 생성
+* 엔진 옵션: MySQL
+* 엔진 버전: MySQL 8.0.34
+* 템플릿: 개발/테스트
+* 가용성 및 내구성: 다중 AZ DB 인스턴스
+* DB 인스턴스 식별자: osj-terraform-with-{aq | cp}-rds
+* 자격 증명 설정
+  - 마스터 사용자 이름: dbadmin
+  - 마스터 암호: dbadmin1234
+* 인스턴스 구성
+  - DB 인스턴스 클래스: 버스터블 클래스
+  - DB spec: db.t3.small
+* 스토리지
+  - 스토리지 유형: 프로비저닝된 IOPS SSD(io1)
+  - 할당된 스토리지: 100GiB
+  - 프로비저닝된 IOPS: 3000
+* 연결
+  - 컴퓨팅 리소스: EC2 컴퓨팅 리소스에 연결 안 함
+  - 네트워크 유형: IPv4
+  - VPC: osj-terraform-with-{aq | cp}-vpc
+  - DB 서브넷 그룹: osj-terraform-with-{aq | cp}-subnet-group
+  - 퍼블릭 액세스: 아니요
+  - VPC 보안 그룹: 새로 생성
+    - 새 VPC 보안 그룹 이름: osj-terraform-with-{aq | cp}-rds-sg
+* 모니터링
+  - Enhanced 모니터링 활성화 false
+* 추가 구성
+  - 백업: 자동 백업 활성화 false
+
+<br/>
+
+📌 **Console**
+![image](https://github.com/user-attachments/assets/16e1cc0b-57f2-45f2-a88d-038dc53100cf)
+
+
+<br/>
+
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+```
+Write a Terraform script to create an Amazon RDS instance along with a new VPC security group. Use the following configuration:
+
+#### General Settings
+- **Creation method**: Standard Create  
+- **Engine**: MySQL  
+- **Engine version**: 8.0.34  
+- **Template**: Dev/Test  
+- **Multi-AZ deployment**: Enabled  
+- **DB instance identifier**: `osj-terraform-with-{aq | cp}-rds`  
+
+#### Credentials
+- Master username: `dbadmin`  
+- Master password: `dbadmin1234`  
+
+#### Instance Configuration
+- DB instance class: Burstable class  
+- DB instance type: `db.t3.small`  
+
+#### Storage
+- Storage type: Provisioned IOPS SSD (`io1`)  
+- Allocated storage: `100GiB`  
+- Provisioned IOPS: `3000`  
+
+#### Connectivity
+- VPC: `osj-terraform-with-{aq | cp}-vpc`  
+- Subnet group: `osj-terraform-with-{aq | cp}-subnet-group`  
+- Public access: No  
+- Network type: IPv4  
+- Do not connect to EC2 compute resources  
+- Create a new VPC Security Group:  
+  - Name: `osj-terraform-with-{aq | cp}-rds-sg`  
+
+#### Monitoring
+- Enhanced Monitoring: Disabled  
+
+#### Additional Configuration
+- Automatic backups: Disabled
+
+```
+
+* AmazonQ
+* Copilot(GPT-4o)
+
+<br/>
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
+
+### c. 웹 서버와 데이터베이스 연결
+* 웹 서버 보안그룹(osj-terraform-with-{aq | cp}-ec2-sg) 인바운드 규칙 추가
+  - 인바운드 규칙 1
+    - 프로토콜: TCP
+    - 포트: 3306
+    - IP: 100.0.40.0/24
+    - 설명: DB Subnet #1
+  - 인바운드 규칙 2
+    - 프로토콜: TCP
+    - 포트: 3306
+    - IP: 100.0.50.0/24
+    - 설명: DB Subnet #2
+
+* DB 보안 그룹(osj-terraform-with-{aq | cp}-rds-sg) 인바운드 규칙 추가
+  - 인바운드 규칙 1
+    - 프로토콜: TCP
+    - 포트: 3306
+    - IP: osj-terraform-with-{aq | cp}-app-1의 IP 주소
+    - 설명: Web Server #1
+  - 인바운드 규칙 2
+    - 프로토콜: TCP
+    - 포트: 3306
+    - IP: osj-terraform-with-{aq | cp}-app-2의 IP 주소
+    - 설명: Web Server #2
+
+📌 **Console**
+![image](https://github.com/user-attachments/assets/c42b7a27-6b72-4480-937d-1850711f14a1)
+![image](https://github.com/user-attachments/assets/198e110c-f504-475a-ab42-01d1b68292c7)
+
+<br/>
+
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+```
+Write a Terraform script to connect a web server to a database by configuring security group inbound rules.
+
+#### Web Server Security Group
+- Security Group Name: `osj-terraform-with-{aq | cp}-ec2-sg`
+- Add the following inbound rules:
+  - **Rule 1**
+    - Protocol: TCP  
+    - Port: 3306  
+    - Source IP: `100.0.40.0/24`  
+    - Description: `DB Subnet #1`
+  - **Rule 2**
+    - Protocol: TCP  
+    - Port: 3306  
+    - Source IP: `100.0.50.0/24`  
+    - Description: `DB Subnet #2`
+
+#### Database Security Group
+- Security Group Name: `osj-terraform-with-{aq | cp}-rds-sg`
+- Add the following inbound rules:
+  - **Rule 1**
+    - Protocol: TCP  
+    - Port: 3306  
+    - Source IP: Public IP address of `osj-terraform-with-{aq | cp}-app-1`  
+    - Description: `Web Server #1`
+  - **Rule 2**
+    - Protocol: TCP  
+    - Port: 3306  
+    - Source IP: Public IP address of `osj-terraform-with-{aq | cp}-app-2`  
+    - Description: `Web Server #2`
+```
+
+* AmazonQ
+* Copilot(GPT-4o)
+
+<br/>
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
+
+### d. 통신 테스트
+* IAM 역할 생성
+  - 신뢰할 수 있는 엔티티 유형: AWS 서비스
+  - 사용 사례: EC2
+  - 권한: AmazonSSMFullAccess
+  - 역할 이름: osj-terraform-with-{aq | cp}-ec2-role
+
+* EC2에 IAM 역할 업데이트
+  - EC2: osj-terraform-with-{aq | cp}-app-1
+  - IAM 역할: osj-terraform-with-{aq | cp}-ec2-role
+
+
+📌 **Console**
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+```
+### English Prompt for AI
+
+Write a Terraform script to:
+1. Create an IAM role for EC2 to test database communication.
+2. Attach the IAM role to an existing EC2 instance.
+
+#### Part 1: Create IAM Role
+- IAM Role Name: `osj-terraform-with-{aq | cp}-ec2-role`
+- Trusted Entity Type: AWS service
+- Use Case: EC2
+- Permissions Policy: `AmazonSSMFullAccess`
+
+#### Part 2: Attach IAM Role to EC2
+- EC2 Instance Name: `osj-terraform-with-{aq | cp}-app-1`
+- IAM Role to Attach: `osj-terraform-with-{aq | cp}-ec2-role`
+```
+
+* AmazonQ
+* Copilot(GPT-4o)
+
+<br/>
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
+<br/>
+
 ## 3-4. 백업/모니터링 및 보안 구성
 ![image](https://github.com/user-attachments/assets/923695d7-d512-4e18-9b7c-14759d1ba339)
 
+<br/>
 
+### a. 백업 구성
+📌 **Console**
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+
+* AmazonQ
+* Copilot(GPT-4o)
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
+
+### b. CloudTrail 구성
+📌 **Console**
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+* AmazonQ
+* Copilot(GPT-4o)
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
+
+### c. 네트워크 모니터링 구성
+📌 **Console**
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+* AmazonQ
+* Copilot(GPT-4o)
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
+
+### d. WAF 구성
+📌 **Console**
+📌 **AI**
+#### ▶ Try 1
+
+* 프롬프트
+* AmazonQ
+* Copilot(GPT-4o)
+
+👏 **작업 성공**
+
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+
+<br/>
 <br/>
 
 ***
