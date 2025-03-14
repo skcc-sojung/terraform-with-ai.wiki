@@ -1502,17 +1502,35 @@ Create a Terraform script to configure a Web ACL for AWS WAF.
 
 각 카테고리마다 생산성, 편의성, 정확성 측면에서 Console, Copilot(GPT-4o), Amazon Q Dev.를 표 형태로 비교 분석합니다.
 
+| 항목 | GitHub Copilot (GPT-4o) | Amazon Q Developer |
+|------|--------------------------|---------------------|
+| **1. 생산성** | 다양한 클라우드 벤더와 멀티플랫폼 지원. 자연어 기반 Terraform 생성이 가능하며, 반복 작성 속도가 우수함. | AWS 콘솔, Cloud9, JetBrains 등과 깊은 통합으로 AWS 환경에서 빠른 코드 작성 가능. 생성 속도는 GPT-4o 대비 최대 97% 빠름 ([출처](https://aws.amazon.com/blogs/machine-learning/benchmarking-amazon-nova-and-gpt-4o-models-with-flotorch)) |
+| **2. 정확성** | 복잡한 인프라 구성에서도 상대적으로 정확도 높음. AWS 외 구성에서도 안정적인 코드 생성 | AWS 리소스 관련 프롬프트에서 높은 정확도 보이며, 공식 문서 기반 응답이 많음 |
+| **3. 재현성** | 동일한 프롬프트 입력 시 결과 일관성이 높음 | AWS 리소스 프롬프트에서는 동일 결과 재현성이 뛰어남 |
+| **4. 학습 곡선** | 일반 개발자 대상. 다양한 언어/툴과 자연스럽게 통합되어 접근이 쉬움 | AWS에 익숙한 개발자에게 직관적이며, 리소스 명세 중심으로 사용법이 빠르게 습득됨 |
+| **5. IDE 통합성** | VS Code, JetBrains 등 주요 IDE 지원. GitHub 기반의 프로젝트에 적합 | Cloud9, JetBrains 등 AWS 중심 IDE에 최적화 |
+| **6. 프롬프트 작성 난이도** | 명령형 자연어로 간단하게 입력 가능. 특정 리소스 명이나 구성 방식 제시 시 성능 향상 | AWS 리소스 명세와 구조화된 문장을 통해 높은 응답 품질 확보 가능 |
+
 <br/>
 
-| Evaluation Criteria                | GitHub Copilot (GPT-4o)                         | Amazon Q                                    | Notes / Observations                        |
-|-----------------------------------|-------------------------------------------------|---------------------------------------------|---------------------------------------------|
-| ⏱️ Time Efficiency                | [e.g., 5 mins]                                  | [e.g., 7 mins]                               | Time to first usable version                |
-| 🔧 Scalability (Change Ease)      | [Easy / Moderate / Hard]                        | [Easy / Moderate / Hard]                    | Ease of modifying/expanding infrastructure  |
-| ❌ Error Rate                     | [e.g., 1 error, invalid resource]               | [e.g., no errors]                            | Describe what failed                        |
-| 🔁 Reproducibility                | [Consistent / Varies]                           | [Consistent / Varies]                        | Test with same prompt twice                 |
-| 📚 Learning Curve                | [Shallow / Moderate / Steep]                   | [Shallow / Moderate / Steep]                | Based on initial experience                 |
-| 🧩 VSCode Integration            | [Smooth / Limited / Buggy]                      | [Smooth / Limited / Buggy]                  | Features like inline assist, chat, etc.     |
-| 🧠 Prompt Complexity Sensitivity | [High / Medium / Low]                           | [High / Medium / Low]                       | Does it need very detailed prompts?         |
+<br/>
+
+| 항목 | Amazon Q | GitHub Copilot (GPT-4o) |
+|------|----------|--------------------------|
+| **파일 구조** | `main.tf`, `variables.tf`, `outputs.tf`로 명확하게 분리 | 대부분 `main.tf` 하나로 통합 |
+| **설명 및 문맥 이해** | 스크립트 흐름 및 목적 설명이 자세하고 단계별 가이드를 제공 | 대부분 설명 없이 코드만 제시 |
+| **요구 사항 반영** | 기존 코드 컨텍스트 반영 및 자동 분석 (예: VPC 참조) | 요청한 정보만 반영, 문맥 이해 부족 |
+| **자동화 수준** | 선제적 구성 (라우팅, 연결 작업 등 자동 처리) | 사용자 요청에 충실하되 수동 구성 유도 |
+| **유연성** | `data`, `local`, 변수 활용 등 파라미터화 강조 | 인덱스 접근 방식, 간단한 변수 처리에 치중 |
+| **에러 발생률** | 자동화 중 일부 누락/오류 발생 가능성 존재 | 정확하나 deprecated argument 사용 경향 |
+| **리소스 네이밍** | 구체적이고 명확 (예: `public_subnet_2a`) | 단순한 이름 사용 (예: `subnet1`) |
+| **보안 그룹 처리** | 다양한 구성 방식 제안 (`local`, 리소스별 등) | 단일한 접근만 제시 (`ingress` 하나씩) |
+| **AMI/인프라 세부 처리** | AMI 용량과 볼륨 크기 mismatch 오류 발생 | 동일한 문제 있음, key pair 처리 불친절 |
+| **로드밸런서 및 타깃 그룹 생성** | 기존 파일을 참조해 생성, context-aware | 초기엔 직접 변수 입력 유도, 후속 질의 필요 |
+
+<br/>
+
+
 
 <br/>
 
@@ -1566,17 +1584,51 @@ Create a Terraform script to configure a Web ACL for AWS WAF.
 * 네트워크 자원, Security Group, NAT Gateway, IGW → 이미 생성된 리소스 
 * 아키텍처 이미지 인풋 - Copilot
 
-|    | Console | Copilot(GPT-4o) | Amazon Q Dev.
-|:----------|:----------:|----------:|----------:|
-| 생산성 |   |   |  
-| 편의성 |   |   |  
-| 정확성 |   |   |  
+
+
+<br/>
+
+✍️ 개인적으로 느낀 점
+Terraform 스크립트를 작성하면서 Amazon Q와 **Copilot (GPT-4o)**를 번갈아가며 사용해봤는데, 두 도구는 지향점 자체가 다르다는 걸 강하게 느꼈어요.
+
+Amazon Q는 마치 “경험 많은 AWS Solutions Architect”처럼 전체적인 구조, 파일 분리, 변수 설계까지 꼼꼼히 챙겨줍니다. 한편으로는 “내가 이걸 시켰나?” 싶은 코드까지 먼저 제안해버려서, 간혹 원치 않는 리소스를 포함하거나 오류를 일으킬 때도 있었어요. 예를 들어 map_public_ip_on_launch = true를 자동으로 넣는다든지, aws_route에서 dynamic 블록을 생성해서 실제로는 Terraform에서 안 되는 구문을 쓰는 경우도 있었죠.
+
+Copilot은 더 “성실한 코딩 비서”에 가까웠어요. 프롬프트를 주면 말한 것만 딱 해줍니다. 변수나 local, data 블록 활용은 덜하지만, 정직하게 내가 요청한 리소스만 깔끔하게 생성해줘서 디버깅하기엔 더 편했어요. 대신, 보안 그룹을 만들면서 name을 생략하거나, EC2에서 필요한 Key Pair는 스스로 만들지 않고 “알아서 하세요” 식으로 넘겨버리는 건 아쉬웠습니다.
+
+Amazon Q는 인프라를 처음 설계하거나, 구조적으로 배우고 싶을 때 굉장히 유용합니다. "왜 이렇게 구성했는지", "이 옵션은 왜 필요한지" 등을 상세하게 알려줘서 Terraform 학습에 정말 큰 도움이 돼요.
+Copilot은 이미 설계된 구조 내에서 빠르게 리소스를 추가하거나 실험적으로 코드 짜볼 때 좋습니다. 요청한 바를 정확하게 수행하면서도 불필요한 추론은 하지 않거든요.
+
+## 4-4. 사용 소감 (개인적 체험 기반)
+두 도구를 Terraform 환경에서 직접 사용하면서 아래와 같은 차이를 체감하였다. 객관적인 수치를 넘어선 사용자 경험(User Experience) 측면을 기술한다.
+
+* Copilot (GPT-4o)
+다양한 상황에서 창의적인 코드 제안을 받을 수 있으며, AWS 외의 멀티클라우드 구성에도 유연하게 대응 가능했다. 특히 반복 작성이 많은 패턴에서는 뛰어난 자동 완성 능력을 보여줬다.
+다만, 복잡한 리소스 간 의존성이나 특정 AWS 리소스 속성에 대해 일부 누락되는 경우가 있어, 결과물 확인과 수정을 위한 Terraform 지식이 어느 정도 필요했다.
+
+* Amazon Q Developer
+AWS 리소스에 대한 이해도가 매우 높으며, 콘솔과의 통합으로 실제 사용 예제를 기반으로 한 코드 생성이 강점이었다. 실질적인 배포 가능한 코드를 빠르게 확보할 수 있었으며, 리소스 명세 기반 생성이 익숙할 경우 매우 빠른 결과를 얻을 수 있다.
+다만, 자연어 해석 능력은 GPT-4o 대비 다소 제한적으로 느껴졌으며, AWS 외 환경이나 복잡한 커스텀 구성을 요청하는 경우는 Copilot보다 제약이 있었다.
+
+요약:
+- Copilot: 유연하고 창의적인 코드 보조 도구. Terraform 경험자가 사용 시 강력한 생산성 제공.
+- Amazon Q: 정확하고 실용적인 AWS 중심 코드 생성. 빠른 배포와 오류 없는 실행에 유리.
 
 <br/>
 
 ***
 
 # 5. 결론 및 제언
+
+| 항목 | Amazon Q | GitHub Copilot (GPT-4o) |
+|------|----------|--------------------------|
+| **컨텍스트 인식** | 이전 코드 기반으로 정확하게 파악하고 필요한 참조 생성 | 항상 처음부터 작성, context 인식 약함 |
+| **개발 흐름 지원** | 모듈화된 작업 제안 및 설명이 잘 되어 있어 학습에도 유리 | 직접 작업 흐름 구상 필요 |
+| **문서화 및 가이드** | 각 리소스의 역할과 구성 방식에 대한 설명이 구체적 | 별도 설명 없이 코드만 제공 |
+| **사용 편의성** | 처음에는 다소 장황하게 느껴질 수 있으나 정합성 높음 | 빠르고 직관적이나 유지보수 측면에선 아쉬움 |
+| **창의적 제안** | 다양한 리소스 구성 방법 제시 (`local`, `for_each`) | 보편적이고 정형화된 방식에 집중 |
+| **실제 코드 품질** | 자동화된 구성에 따른 의도치 않은 오류 가능성 있음 | 코드 자체는 단순하지만 안정적임 |
+
+<br/>
 
 * 도입 시 기대효과
 * 향후 연구 및 추가 검토 필요 사항
