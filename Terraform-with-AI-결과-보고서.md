@@ -846,7 +846,7 @@ Write a Terraform script that creates an AWS Security Group and an Application L
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-alb
 
 ![image](https://github.com/user-attachments/assets/44e5e5cb-ec0d-4fb0-98bc-31f0a1fe9a90)
 
@@ -913,7 +913,7 @@ Write a Terraform script to create an Amazon RDS DB subnet group with the follow
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인:
 
 <br/>
 
@@ -1007,7 +1007,7 @@ Write a Terraform script to create an Amazon RDS instance along with a new VPC s
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인: 
 
 <br/>
 
@@ -1085,7 +1085,7 @@ Write a Terraform script to connect a web server to a database by configuring se
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인: 
 
 <br/>
 
@@ -1129,7 +1129,7 @@ Write a Terraform script to:
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인:
 
 <br/>
 <br/>
@@ -1264,7 +1264,7 @@ Write a Terraform script that does the following:
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인:
 
 <br/>
 
@@ -1308,7 +1308,7 @@ Write a Terraform script that creates an AWS CloudTrail configuration with the f
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인:
 
 <br/>
 
@@ -1411,7 +1411,7 @@ Create a Terraform script to configure network monitoring on AWS.
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인:
 
 <br/>
 
@@ -1466,7 +1466,7 @@ Create a Terraform script to configure a Web ACL for AWS WAF.
 
 👏 **작업 성공**
 
-- 최종 스크립트 확인: https://github.com/skcc-sojung/terraform-with-ai/tree/create-ec2
+- 최종 스크립트 확인:
 
 <br/>
 <br/>
@@ -1479,10 +1479,26 @@ Create a Terraform script to configure a Web ACL for AWS WAF.
 
 위에서 AI에게 요청한 테라폼 스크립트를 크게 4개의 카테고리에 대한 요청으로 분류하여 평가합니다.
 
-* 독립적인 자원 생성에 대한 스크립트 요청
-* 독립적인 자원의 특화된 기능을 활성화하는 스크립트 요청
-* 이미 생성된 자원을 수정하는 스크립트 요청
-* 여러 개의 묶음 자원을 생성하는 스크립트 요청
+* 독립적인 자원 생성에 대한 스크립트 요청: 단일 리소스를 새롭게 정의하고 생성하는 요청
+  - VPC 생성 요청
+  - Subnet 생성 요청
+  - IGW 생성 요청
+  - NAT Gateway 생성 요청
+  - Routing Table 생성 요청
+  - Target Group 생성
+
+* 독립적인 자원의 특화된 기능을 활성화하는 스크립트 요청: 이미 생성된 자원의 세부 기능이나 속성을 활성화하는 목적의 요청
+  - EC2 생성(퍼블릭 IP 자동 할당 : 비활성화)
+  - Load Balancer 생성(Inbound Rule, Outbound Rule 함께 배포 | 체계: 인터넷 경계 | 네트워크 매핑..)
+
+* 이미 생성된 자원을 수정하는 스크립트 요청: 기존 리소스에 설정 변경이나 속성 추가 등을 요청하는 경우
+  - Routing Table에 Subnet 연결
+  - Routing Table에 라우팅 작업
+  - Security Group 인바운드 규칙 수정(다수의 Inbound Rule 함께 배포)
+
+* 여러 개의 묶음 자원을 생성하는 스크립트 요청: 서로 연결된 여러 리소스를 함께 구성하는 시나리오를 요청하는 경우
+  - EC2 생성(EC2 + Security Group + Key pair)
+  - Load Balancer 생성(ALB + Security Group)
 
 각 카테고리마다 생산성, 편의성, 정확성 측면에서 Console, Copilot(GPT-4o), Amazon Q Dev.를 표 형태로 비교 분석합니다.
 
